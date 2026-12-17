@@ -1,65 +1,207 @@
-import os, threading, socket, time
+import json
+import os
+import subprocess
+import socket
+import threading
+import time
+
 import uvicorn
 from playwright.sync_api import sync_playwright
+
 sock = socket.socket()
-sock.bind(('127.0.0.1',0))
-server = uvicorn.Server(uvicorn.Config('backend.main:app',log_level='warning'))
-threading.Thread(target=server.run,kwargs={'sockets':[sock]},daemon=True).start()
+sock.bind(('127.0.0.1', 0))
+server = uvicorn.Server(uvicorn.Config('backend.main:app', log_level='warning'))
+threading.Thread(target=server.run, kwargs={'sockets': [sock]}, daemon=True).start()
 for _ in range(100):
-    if server.started: break
+    if server.started:
+        break
     time.sleep(.05)
 assert server.started
+url = 'http://127.0.0.1:' + str(sock.getsockname()[1])
+materials = json.loads(subprocess.check_output([
+    'node', '--input-type=module', '-e',
+    "import {topics} from './frontend/src/brain.mjs';console.log(JSON.stringify(topics))"
+]))
+words = {row[0]: row[1] for rows in materials.values() for row in rows}
+
+# Speech and webcam events are simulated. The bundled MP3s play through real Web Audio.
+mock = """
+window.calls=0
+window.cameraCalls=0
+window.cameraStops=0
+window.overlap=false
+window.SpeechRecognition=class {
+  start(){
+    if(window.talking || window.listening)window.overlap=true
+    window.last=this
+    window.listening=true
+    window.calls++
+  }
+  abort(){ window.listening=false; this.aborted=true }
+}
+window.SpeechSynthesisUtterance=class {
+  constructor(text){this.text=text}
+}
+Object.defineProperty(window,'speechSynthesis',{value:{
+  getVoices(){return [{lang:'en-US',name:'English',voiceURI:'en'},
+                      {lang:'id-ID',name:'Contoh',voiceURI:'id'}]},
+  speak(message){
+    if(window.listening)window.overlap=true
+    window.spoken=message
+    window.talking=true
+    message.onstart()
+  },
+  cancel(){window.talking=false}
+}})
+window.complete=()=>{window.talking=false;spoken.onend()}
+navigator.mediaDevices.getUserMedia=async options=>{
+  if(options.audio!==false)throw Error('Unexpected audio stream')
+  window.cameraCalls++
+  const stream = new MediaStream()
+  stream.getTracks=()=>[{stop(){window.cameraStops++}}]
+  return stream
+}
+"""
+
 with sync_playwright() as w:
-    b=w.chromium.launch(executable_path=os.getenv('CHROME_PATH') or None)
-    page=b.new_page(viewport={'width':360,'height':800})
-    page.add_init_script("""window.SpeechRecognition=class {
-      start(){window.last=this;window.calls=(window.calls||0)+1}
-      abort(){this.aborted=true}
-    }""")
-    page.set_default_timeout(4500)
-    page.goto('http://127.0.0.1:'+str(sock.getsockname()[1]))
-    page.select_option('#mode',index=1)
-    page.click('#topics button')
-    page.click('#mic')
-    assert page.is_visible('dialog') and not page.evaluate('window.calls')
-    page.check('#allow')
+    b = w.chromium.launch(executable_path=os.getenv('CHROME_PATH') or None)
+    page = b.new_page(viewport={'width': 360, 'height': 800})
+    errors = []
+    page.on('pageerror', lambda err: errors.append(str(err)))
+    page.add_init_script(mock)
+    page.set_default_timeout(6500)
+    page.goto(url)
+
+    def until_speaking():
+        page.wait_for_function('window.talking === true && !window.listening')
+
+    def listen():
+        until_speaking()
+        page.evaluate('complete()')
+        page.wait_for_function('window.listening === true && !window.talking')
+
+    def say(value):
+        assert page.evaluate("window.listening && last.lang==='id-ID'")
+        page.evaluate("v=>last.onresult({results:[[{transcript:v}]]})", value)
+
+    # Home, local playback, changing voices and consent.
+    page.locator('.friend', has_text='Bimo').click()
+    page.wait_for_selector('.Bimo.speaking')
+    assert not page.evaluate('window.talking || window.cameraCalls || window.calls')
+    page.click('#audio')
+    assert page.locator('#speaker option').count() == 2
+    page.select_option('#style', 'Lincah')
+    page.select_option('#speaker', 'id')
+    page.click('#preview')
+    until_speaking()
+    assert page.evaluate("spoken.voice.voiceURI==='id' && spoken.pitch>1.3 && spoken.lang==='id-ID'")
     page.click('#close')
-    page.click('#mic')
-    assert page.evaluate('window.calls')==1
-    page.evaluate("last.onresult({results:[[{transcript:'lumi aku bingung'}]]})")
-    page.locator('#prompt',has_text='ucapkan').wait_for()
+    page.click('#start')
+    assert page.is_visible('dialog') and not page.evaluate('window.calls || window.cameraCalls')
+    page.click('#approve')
+    until_speaking()
+    assert not page.evaluate('window.calls')
+    assert 'aku Bimo' in page.inner_text('#prompt')
+    listen()
+    say('aku mau belajar buah')
+    listen()
+    say('lumi aku bingung')
+    page.locator('#prompt', has_text='ucapkan').wait_for()
+    listen()
+    # Speech-only progression through guesses and preference questions.
     for i in range(5):
-        choice=page.locator('#options button').filter(has_text=page.inner_text('#picture'))
-        if i==0:
-            page.click('#mic')
-            page.evaluate("word=>last.onresult({results:[[{transcript:word}]]})",choice.inner_text().split(' ',1)[1])
-        else:
-            choice.click()
-        page.click('#next')
+        assert f'{i+1}/5' in page.inner_text('#progress')
+        say(words[page.inner_text('#picture')])
+        page.locator('#prompt', has_text='Kamu suka').wait_for()
+        listen()
+        say('belum tahu')
+        until_speaking()
+        assert 'Aku belum tahu' in page.inner_text('#prompt')
+        page.evaluate('complete()')
+        if i < 4:
+            page.locator('#progress', has_text=f'{i+2}/5').wait_for()
+            listen()
     page.click('#next')
+    assert not page.evaluate('window.overlap || window.listening || window.cameraCalls')
     page.click('#parent')
     assert 'Buah 5/10' in page.inner_text('#stats')
     assert not page.is_checked('#allow')
-    page.on('dialog',lambda d:d.accept())
+    page.on('dialog', lambda d: d.accept())
     page.click('#clear')
     assert 'Buah 0/10' in page.inner_text('#stats')
+
+    # Camera opt-in, interruption, late callbacks and exit by voice.
+    page.check('#allow')
+    page.check('#camera')
     page.click('#close')
-    page.check('#chat')
+    page.click('#start')
+    page.wait_for_selector('video.self')
+    listen()
+    page.evaluate("""() => {
+        window.previous=last
+        Object.defineProperty(document,'hidden',{value:true,configurable:true})
+        document.dispatchEvent(new Event('visibilitychange'))
+        delete document.hidden
+    }""")
+    page.wait_for_selector('#resume')
+    assert page.evaluate('previous.aborted && cameraStops===1')
+    page.evaluate("previous.onresult({results:[[{transcript:'hewan'}]]})")
+    assert page.is_visible('#topics')
+    page.click('#resume')
+    listen()
+    say('keluar')
+    page.wait_for_selector('#home')
+    page.wait_for_function('cameraStops===2 && !window.listening')
+    page.click('#parent')
+    assert not page.is_checked('#allow') and not page.is_checked('#camera')
+    page.click('#close')
+
+    # Denied permission, retry after silence, text and picture fallbacks.
+    page.click('#start')
+    page.click('#approve')
+    listen()
+    page.evaluate("last.onerror({error:'not-allowed'})")
+    page.locator('.notice', has_text='ditolak').wait_for()
     page.click('#topics button')
+    page.wait_for_selector('#options')
+    page.click('#mic')
+    listen()
+    page.evaluate('last.onend()')
+    listen()
+    page.evaluate("last.onerror({error:'no-speech'})")
+    page.wait_for_selector('#options')
     page.click('#hint')
-    page.locator('#prompt',has_text='ucapkan').wait_for()
-    choice=page.locator('#options button').filter(has_text=page.inner_text('#picture'))
-    page.fill('#typing input',choice.inner_text().split(' ',1)[1])
+    page.locator('#prompt', has_text='ucapkan').wait_for()
+    choice = page.locator('#options button').filter(has_text=page.inner_text('#picture'))
+    page.fill('#typing input', choice.inner_text().split(' ', 1)[1])
     page.click('#typing button')
     assert 'Kamu suka' in page.inner_text('#prompt')
-    page.get_by_role('button',name='Belum tahu',exact=True).click()
+    page.get_by_role('button', name='Belum tahu', exact=True).click()
     assert 'Aku belum tahu' in page.inner_text('#prompt')
+    page.click('#next')
+    page.locator('#options button').filter(has_text=page.inner_text('#picture')).click()
     page.click('#back')
+
+    # Offline reload, responsive home and locally cached speech.
     page.evaluate('navigator.serviceWorker.ready.then(()=>true)')
     page.context.set_offline(True)
     page.reload()
-    page.click('#topics button')
-    assert page.evaluate('document.body.scrollWidth<=innerWidth')
+    for width, height in [(1366, 768), (390, 844), (320, 568)]:
+        page.set_viewport_size({'width': width, 'height': height})
+        page.wait_for_selector('#start')
+        page.evaluate('document.fonts.ready.then(()=>true)')
+        assert page.evaluate('document.body.scrollWidth<=innerWidth && document.body.scrollHeight<=innerHeight')
+    page.click('#start')
+    page.click('#manual')
+    page.wait_for_selector('.Lumi.speaking')
+    assert not page.evaluate('window.talking || window.calls')
+    page.wait_for_selector('.Lumi.idle')
+    page.click('#back')
+    page.locator('.friend', has_text='Bimo').click()
+    page.click('#audio')
+    assert page.input_value('#style') == 'Lincah' and page.input_value('#speaker') == 'id'
+    assert not errors, errors
     b.close()
-server.should_exit=True
-print('OK: mobile, consent, simulated microphone, session, progress, deletion, offline')
+
+server.should_exit = True
+print('OK: hands-free session, consent, media cleanup, fallbacks, progress, mobile and offline voice')

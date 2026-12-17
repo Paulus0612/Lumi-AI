@@ -49,3 +49,45 @@ test('Preferensi dan urutan materi',()=>{
  assert.equal(respond('alamat saya','apel'),null)
  assert.equal(prioritize([[1,'apel'],[2,'pir']],['apel'])[0][1],'pir')
 })
+
+import {answerTurn,welcome,topicFrom,advance} from '../frontend/src/lesson.mjs'
+import {execFileSync} from 'node:child_process'
+import {fileURLToPath} from 'node:url'
+
+test('memilih topik dan memandu percakapan dengan suara',()=>{
+ const config={name:'Miko',chat:true,log:{}}
+ const say=(turn,text)=>answerTurn(turn,text,config)
+ const opening=welcome(config.name)
+ assert.equal(topicFrom('Aku mau belajar buah-buahan, Miko!'),'Buah')
+ assert.equal(topicFrom('Hewan atau warna?'),null)
+ assert.equal(topicFrom('buah apel'),null)
+ assert.equal(say(opening,'keluar'),null)
+ const game=say(opening,'Miko, aku mau belajar binatang')
+ assert.equal(game.topic,'Hewan')
+ assert.equal(game.deck.length,5)
+ assert.match(say(game,'siapa kamu').line,/Miko, si kucing/)
+ assert.equal(say(game,'ulangi').line,game.line)
+ assert.equal(say(game,'ganti ke warna').topic,'Warna')
+ assert.equal(say(game,'lanjut').index,1)
+ const word=game.deck[0].card[1]
+ const follow=say(game,word)
+ assert.equal(follow.stage,'chat')
+ assert.equal(say(follow,'aku tidak suka').stage,'answered')
+ assert.equal(say(follow,'Miko aku mau keluar'),null)
+ assert.equal(advance({...game,index:4}).stage,'done')
+ assert.match(say(game,'bantu aku').line,new RegExp(word))
+ assert.ok(!say(game,'alamatku di suatu tempat').line.includes('alamatku'))
+})
+
+test('setiap kalimat latihan memiliki klip bahasa Indonesia',()=>{
+ const path=relative=>new URL('../frontend/'+relative,import.meta.url)
+ const phrases=JSON.parse(execFileSync(process.execPath,[fileURLToPath(path('scripts/phrases.mjs'))]))
+ const index=JSON.parse(readFileSync(path('src/indonesia.json')))
+ const pack=readFileSync(path('src/indonesia.bin'))
+ for(const phrase of phrases){
+  assert.ok(index[phrase],phrase)
+  const [start,end]=index[phrase]
+  assert.ok(start>=0 && end<=pack.length && end>start,phrase)
+  assert.equal(pack[start],0xff)
+ }
+})

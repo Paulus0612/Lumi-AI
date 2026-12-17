@@ -1,0 +1,23 @@
+.character{width:100%;display:block;overflow:visible;--beat:3.5s}
+.character.Bimo{--beat:4.6s}
+.character.Miko{--beat:2.95s}
+.body{transform-origin:180px 378px;animation:breathe var(--beat) ease-in-out infinite}
+.head{transform-origin:180px 245px;animation:nod var(--beat) ease-in-out infinite}
+.eye{transform-origin:55px 201px;animation:blink 5.1s infinite}
+.Bimo .eye{animation-delay:-2s}
+.Miko .eye{animation-delay:-3.8s}
+.ear{transform-origin:110px 151px;animation:wiggle calc(1.6 * var(--beat)) ease-in-out infinite}
+.ear.other{animation-delay:-.38s}
+.wave{transform-origin:252px 310px;animation:wave 3s ease-in-out infinite}
+.tail{transform-origin:245px 350px;animation:wiggle 3s ease-in-out infinite}
+.character.speaking .mouth{transform-origin:180px 230px;animation:talk .54s ease-in-out infinite}
+.character.speaking .head{animation-duration:1.1s}
+.character.listening .head{animation:listen 2s ease-in-out infinite}
+.character.listening .ear{animation-duration:1.4s}
+@keyframes wave{0%,52%,100%{transform:rotate(0)}12%,36%{transform:rotate(-13deg)}24%,45%{transform:rotate(12deg)}}
+@keyframes breathe{50%{transform:scale(1.008,.981) translateY(1px)}}
+@keyframes nod{50%{transform:rotate(2.2deg) translateY(2px)}}
+@keyframes listen{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-8deg) translateY(-4px)}}
+@keyframes blink{0%,42%,46%,93%,98%,100%{transform:scaleY(1)}44%,96%{transform:scaleY(.065)}}
+@keyframes wiggle{0%,44%,68%,100%{transform:rotate(0)}52%,62%{transform:rotate(-7deg)}58%{transform:rotate(3deg)}}
+@keyframes talk{0%,100%{transform:scale(.72,.13)}23%{transform:scale(.9,1.13)}47%{transform:scale(.98,.35)}75%{transform:scale(.71,.88)}}

@@ -59,14 +59,15 @@ export function predict(topic,input){
 }
 export function reply(topic,row,input){
  const answer=predict(topic,input), word=row[1]
- if(answer===word) return {ok:true,text:'Iya, '+word+'! '+(topic==='Warna'?'Warnanya '+word+'.':'Aku melihat '+word+'.')}
- return {ok:false,text:(answer?'Coba lihat lagi. ':'Lumi belum yakin. ')+row[2]+' Coba sebut atau pilih gambarnya.'}
+ if(answer===word) return {ok:true,text:'Iya, '+word+'! '+row[2]}
+ return {ok:false,text:(answer?'Coba lihat lagi. ':'Aku belum yakin. ')+row[2]+' Coba sebut namanya.'}
 }
 
 export function command(input){
- const words=clean(input)
- if(['berhenti','selesai','aku mau berhenti','kembali'].includes(words)) return 'stop'
- if(['ulang','ulangi','coba ulangi'].includes(words)) return 'repeat'
- if(['bantu','bantu aku','tidak tahu','aku tidak tahu','gak tahu'].includes(words)) return 'help'
+ const words=clean(input).replace(/\b(lumi|bimo|miko|tolong|dong)\b/g,'').trim().replace(/\s+/g,' ')
+ if(/^(?:(?:aku|saya) )?(?:mau )?(?:keluar|berhenti|selesai|kembali|tutup telepon|sudah cukup|sudah dulu|istirahat|capek|dadah)(?: dulu)?$/.test(words)) return 'stop'
+ if(['ulang','ulangi','coba ulangi','ulang lagi','sekali lagi'].includes(words)) return 'repeat'
+ if(['bantu','bantu aku','tidak tahu','aku tidak tahu','gak tahu','aku bingung','petunjuk'].includes(words)) return 'help'
+ if(['lanjut','lewati','berikutnya','ganti gambar','selanjutnya'].includes(words))return 'next'
  return null
 }

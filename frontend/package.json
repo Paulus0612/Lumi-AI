@@ -1,6 +1,22 @@
 {
-  "name":"lumi-ai-react","private":true,"version":"2.0.0","type":"module",
-  "scripts":{"dev":"vite","build":"vite build && node offline.mjs","preview":"vite preview","test":"node --test ../tests/brain.test.mjs"},
-  "dependencies":{"react":"^19.2.0","react-dom":"^19.2.0"},
-  "devDependencies":{"vite":"^7.3.0","@vitejs/plugin-react":"^5.1.2"}
+  "name": "lumi-ai-react",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node offline.mjs",
+    "preview": "vite preview",
+    "test": "node --test ../tests/brain.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fredoka": "^5.3.1",
+    "@fontsource-variable/nunito": "^5.3.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.2",
+    "vite": "^7.3.0"
+  }
 }

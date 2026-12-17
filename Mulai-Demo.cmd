@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-where py >nul 2>nul
+py -3 --version >nul 2>nul
 if errorlevel 1 (
  python demo.py
 ) else (

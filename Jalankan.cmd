@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0"
 if not exist ".venv\Scripts\python.exe" (
- where py >nul 2>nul
+ py -3 --version >nul 2>nul
  if errorlevel 1 (
   python -m venv .venv
  ) else (
