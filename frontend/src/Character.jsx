@@ -58,7 +58,7 @@ function Paw({raised,cream}){
   </g></g>:<ellipse cx="244" cy="314" rx="27" ry="44" transform="rotate(-34 244 314)"/>
 }
 
-function Face({name,wave,mood}){
+function Face({name,wave,mood,mouth}){
   const bunny=name==='Lumi', cat=name==='Miko'
   return <g className="head">
     <g className="ears">
@@ -88,7 +88,7 @@ function Face({name,wave,mood}){
         <ellipse cx="177" cy="213" rx="4" ry="1.6" fill="#fff" opacity=".56"/>
       </g>
       {mood==='listening'?<path d="M162 233Q180 248 198 233" stroke="#552537" strokeWidth="5" fill="none"/>:
-        <g className="mouth">
+        <g className="mouth" ref={mouth}>
           <path d="M161 230Q180 234 199 230C196 263 164 263 161 230Z" fill="#572439" stroke="#572439" strokeWidth="4"/>
           <path d="M167 246Q180 235 193 246Q181 263 167 246" fill="#ff848b"/>
         </g>}
@@ -97,7 +97,7 @@ function Face({name,wave,mood}){
   </g>
 }
 
-export default function Character({name,mood,wave}){
+export default function Character({name,mood,wave,mouth}){
   const cream=name==='Lumi'
   return <svg className={'character '+name+' '+mood+(wave?' happy':'')} viewBox="0 0 360 403" aria-hidden="true">
     <Paint name={name}/>
@@ -123,7 +123,7 @@ export default function Character({name,mood,wave}){
         <path d="M101 256Q182 280 259 256Q273 282 251 291Q185 314 109 291Q87 282 101 256Z"/>
         <path d="M111 282Q165 302 221 290" stroke={scarves[name][0]} strokeWidth="4" fill="none"/>
       </g>
-      <Face {...{name,wave,mood}}/>
+      <Face {...{name,wave,mood,mouth}}/>
       <g transform="translate(180 301)" stroke="#ed9224" strokeWidth="3" fill={'url(#'+name+'gold)'}>
         <path d="M-4-17Q0-26 4-17L9-10L18-9Q26-7 19 0L14 6L15 15Q15 22 8 18L0 14L-8 18Q-16 22-15 14L-14 6L-20 0Q-27-7-18-9L-9-10Z"/>
         <path d="M-5-7L0-15" stroke="#fff"/>

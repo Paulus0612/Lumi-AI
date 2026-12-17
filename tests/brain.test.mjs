@@ -50,7 +50,7 @@ test('Preferensi dan urutan materi',()=>{
  assert.equal(prioritize([[1,'apel'],[2,'pir']],['apel'])[0][1],'pir')
 })
 
-import {answerTurn,welcome,topicFrom,advance} from '../frontend/src/lesson.mjs'
+import {answerTurn,welcome,topicFrom,friendFrom,advance} from '../frontend/src/lesson.mjs'
 import {execFileSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 
@@ -58,6 +58,8 @@ test('memilih topik dan memandu percakapan dengan suara',()=>{
  const config={name:'Miko',chat:true,log:{}}
  const say=(turn,text)=>answerTurn(turn,text,config)
  const opening=welcome(config.name)
+ assert.equal(friendFrom('Aku mau belajar sama Miko'),'Miko')
+ assert.equal(friendFrom('Lumi, aku mau keluar'),null)
  assert.equal(topicFrom('Aku mau belajar buah-buahan, Miko!'),'Buah')
  assert.equal(topicFrom('Hewan atau warna?'),null)
  assert.equal(topicFrom('buah apel'),null)

@@ -1,7 +1,7 @@
 import {useEffect,useEffectEvent,useRef,useState} from 'react'
 import {topics} from './brain.mjs'
 import {question} from './dialogue.mjs'
-import {friends,previewLine,welcome,advance,answerTurn,finish} from './lesson.mjs'
+import {friends,friendFrom,previewLine,welcome,advance,answerTurn,finish} from './lesson.mjs'
 import {styles,supportsMic} from './voiceConfig.js'
 import useVoice from './useVoice.js'
 import Character from './Character.jsx'
@@ -29,14 +29,14 @@ function Home({name,choose,begin,voice}){
       {Object.keys(friends).map(friend=>{
         const selected=friend===name
         return <button key={friend} className="friend" aria-pressed={selected} onClick={()=>choose(friend)}>
-          <Character name={friend} mood={selected?voice.state:'idle'} wave={selected}/>
+          <Character name={friend} mood={selected?voice.state:'idle'} wave={selected} mouth={selected?voice.mouth:null}/>
           <span className="tag">{selected&&<Icon name="check" size={20}/>}{friend}</span>
         </button>
       })}
     </div>
     <div className="start-area">
       <button className="primary" id="start" onClick={begin}><Icon name="video" size={30}/> Mulai Belajar</button>
-      <p role="status">{voice.notice||<><Icon name="mic" size={19}/> Cukup jawab dengan suara</>}</p>
+      <p role="status">{voice.notice||(supportsMic?<><Icon name="mic" size={19}/> Cukup jawab dengan suara</>:'Ketuk gambar untuk menjawab')}</p>
     </div>
   </section>
 }
@@ -101,7 +101,7 @@ function Call({game,name,voice,mic,issue,answer,next,home,toggleMic,showCamera,i
   if(answered&&!speaking)status='Hebat!'
   return <section id="game" aria-label={'Panggilan dengan '+name}>
     <div className="call-scene">
-      <Character name={name} mood={voice.state} wave={pick||done||answered||game.stage==='chat'}/>
+      <Character name={name} mood={voice.state} wave={pick||done||answered||game.stage==='chat'} mouth={voice.mouth}/>
       {current&&<div key={current.card[1]} id="picture">{current.card[0]}</div>}
       {showCamera&&<SelfView/>}
     </div>
@@ -247,6 +247,13 @@ export default function App(){
   function answer(value){
     if(!game||done||paused)return
     if(game.stage==='answered')return setGame({...game})
+    if(game.stage==='topic'){
+      const friend=friendFrom(value)
+      if(friend){
+        setName(friend)
+        return setGame(welcome(friend))
+      }
+    }
     const result=answerTurn(game,value,{name,log,chat,team,model:model.current})
     if(!result||result.stage==='done')return end(result)
     if(game.stage==='guess'&&['chat','answered'].includes(result.stage)){

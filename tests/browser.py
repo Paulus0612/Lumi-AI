@@ -86,7 +86,7 @@ with sync_playwright() as w:
 
     # Home, local playback, changing voices and consent.
     page.locator('.friend', has_text='Bimo').click()
-    page.wait_for_selector('.Bimo.speaking')
+    page.wait_for_selector('.Bimo.speaking .mouth[data-sync]')
     assert not page.evaluate('window.talking || window.cameraCalls || window.calls')
     page.click('#audio')
     assert page.locator('#speaker option').count() == 2
@@ -146,7 +146,7 @@ with sync_playwright() as w:
     page.wait_for_selector('#resume')
     assert page.evaluate('previous.aborted && cameraStops===1')
     page.evaluate("previous.onresult({results:[[{transcript:'hewan'}]]})")
-    assert page.is_visible('#topics')
+    assert 'Mau belajar' in page.inner_text('#prompt')
     page.click('#resume')
     listen()
     say('keluar')
@@ -185,12 +185,13 @@ with sync_playwright() as w:
     # Offline reload, responsive home and locally cached speech.
     page.evaluate('navigator.serviceWorker.ready.then(()=>true)')
     page.context.set_offline(True)
+    page.emulate_media(reduced_motion='reduce')
     page.reload()
     for width, height in [(1366, 768), (390, 844), (320, 568)]:
         page.set_viewport_size({'width': width, 'height': height})
         page.wait_for_selector('#start')
         page.evaluate('document.fonts.ready.then(()=>true)')
-        assert page.evaluate('document.body.scrollWidth<=innerWidth && document.body.scrollHeight<=innerHeight')
+        page.wait_for_function('document.body.scrollWidth<=innerWidth && document.body.scrollHeight<=innerHeight')
     page.click('#start')
     page.click('#manual')
     page.wait_for_selector('.Lumi.speaking')

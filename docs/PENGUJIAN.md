@@ -1,18 +1,27 @@
-# Pemeriksaan prototipe
+# Pemeriksaan panggilan belajar
 
-Gunakan data simulasi dan suara orang dewasa. Catat perangkat, versi OS, browser, hasil yang diharapkan dan hasil aktual. Hindari rekaman serta identitas pribadi.
+Gunakan data simulasi dan suara orang dewasa. Catat perangkat, versi OS, peramban, hasil yang diharapkan dan hasil aktual. Hindari rekaman dan identitas pribadi. Ulangi alur utama di web dan PWA terpasang.
 
 | Langkah | Hasil yang diharapkan |
 |---|---|
-| Mulai sesi dan tekan Bicara tanpa persetujuan | Pengaturan dibuka sebelum pengenalan suara |
-| Tolak izin perangkat | Pilihan gambar masih bisa digunakan |
-| Pilih buah yang berbeda dua kali di web | Lumi memberi contoh jawaban tanpa menyalahkan |
-| Aktifkan obrolan dan cocokkan kartu | Pertanyaan preferensi muncul, ketiga pilihan diterima |
-| Sebutkan “berhenti” | Kembali ke beranda dan izin aplikasi direset |
-| Selesaikan lima kartu kemudian buka topik sama | Lima kata yang belum dicocokkan diprioritaskan jika progres awal kosong |
-| Pilih durasi tiga menit dan tunggu | Sesi berakhir dan Lumi mengajak istirahat |
+| Buka halaman dan pilih Lumi, Bimo, lalu Miko | Masing-masing menyapa dan menggerakkan mulut. Tidak ada permintaan mikrofon atau kamera |
+| Pilih Suara lalu coba empat gaya dan muat ulang | Nada dan tempo berubah. Gaya tersimpan untuk karakter tersebut |
+| Tekan Mulai Belajar tanpa persetujuan sebelumnya | Pendamping memilih izin sesi atau main tanpa mikrofon |
+| Izinkan mikrofon. Setelah sapaan, katakan “aku mau belajar hewan” | Karakter menyelesaikan sapaan sebelum mendengar. Gambar hewan tampil tanpa mengetuk |
+| Katakan “siapa kamu”, “ulangi”, lalu “bantu aku” | Karakter menjawab sesuai identitas, mengulang dan memberi contoh jawaban |
+| Tebak lima gambar dan jawab pertanyaan kesukaan lewat suara | Sesi berlanjut tanpa ketuk. Saat selesai mikrofon dan kamera mati. Progres memuat kata yang cocok |
+| Sebut “lanjut”, “ganti ke warna” atau “keluar” saat giliran anak | Gambar berganti, topik berubah atau sesi berakhir sesuai ucapan |
+| Tolak izin, putus jaringan atau diam dua giliran | Tidak ada permintaan berulang tanpa batas. Gambar dan teks tetap dapat dipakai |
+| Pilih main tanpa mikrofon dan gunakan Bantuan, ketik jawaban lalu pilih Belum tahu | Tanggapan dibacakan, tombol Lanjut muncul dan mikrofon tetap mati |
+| Buka pengaturan, bisukan atau tekan Keluar ketika mikrofon aktif | Mikrofon berhenti dan hasil lama diabaikan. Keluar menghapus izin sesi |
+| Aktifkan kamera lewat Pendamping dan periksa lalu lintas peramban | Pratinjau lokal muncul. Aplikasi tidak mengunggah gambar, video, audio, atau transkrip ke backend |
+| Pindah aplikasi saat sesi aktif lalu kembali | Suara, mikrofon dan kamera berhenti sampai Lanjut belajar ditekan |
+| Pilih tiga menit untuk sesi baru dan tunggu | Sesi berakhir dengan ajakan istirahat |
 | Hapus progres lalu buka ulang aplikasi | Jumlah kata kembali nol |
-| Buka aplikasi lain saat mikrofon aktif | Pengenalan dihentikan |
-| Masukkan teks tidak terkait | Teks mentah tidak dibacakan kembali |
+| Masukkan teks tidak terkait | Teks mentah tidak dibacakan |
+| Buka build produksi sampai cache siap, matikan koneksi lalu muat ulang | Karakter, gambar dan suara bawaan masih berfungsi. Gunakan pilihan sentuh |
+| Aktifkan preferensi gerakan terbatas | Animasi berhenti dan indikator teks tetap menandai giliran |
 
-Uji dengan volume dan kebisingan berbeda. Catat kegagalan pengenalan sebagai masalah sistem. Sebelum distribusi, lakukan evaluasi terpisah dengan ahli pendidikan anak dan pemeriksaan privasi layanan suara. Build debug hanya untuk pengujian.
+Jalankan `npm --prefix frontend test`, `npm --prefix frontend run build`, `python -m unittest tests.test_api` dan `python -m tests.browser` dari akar proyek. Tes browser memakai Chromium Playwright atau lokasi browser dari `CHROME_PATH`. Tes memutar klip lokal lewat Web Audio dan menyimulasikan masukan mikrofon, kamera dan pilihan suara sistem.
+
+Periksa pelafalan dan pergantian giliran secara langsung dengan volume dan kebisingan berbeda. Catat kegagalan pengenalan sebagai masalah sistem. Sebelum distribusi, lakukan evaluasi terpisah dengan ahli pendidikan anak dan pemeriksaan privasi layanan suara.

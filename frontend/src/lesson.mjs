@@ -32,6 +32,12 @@ export function topicFrom(input){
   return null
 }
 
+export function friendFrom(input){
+  const words=clean(input)
+  const match=words.match(/^(?:(?:aku |saya )?(?:mau |ingin )?(?:(?:belajar|main|ngobrol) )?(?:sama |dengan |bareng |pilih |ganti (?:teman )?(?:ke )?)?)(bimo|lumi|miko)(?: dong| saja| aja)?$/)
+  return match&&Object.keys(friends).find(name=>name.toLowerCase()===match[1])
+}
+
 function chatReply(words,name,topic){
   const s=words.replace(/\b(lumi|bimo|miko)\b/g,'').trim()
   if(/^(halo|hai|hai juga|halo juga|selamat (pagi|siang|sore|malam))$/.test(s))return 'Hai juga! Senang sekali bisa ngobrol denganmu.'

@@ -1,5 +1,6 @@
-import {readdirSync,writeFileSync,readFileSync} from 'node:fs'
+import {copyFileSync,readdirSync,writeFileSync,readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
+copyFileSync('THIRD-PARTY-LICENSES.txt','dist/THIRD-PARTY-LICENSES.txt')
 const files=readdirSync('dist',{recursive:true,withFileTypes:true})
  .filter(f=>f.isFile() && f.name!=='sw.js')
  .map(f=>(f.parentPath+'/'+f.name).replaceAll('\\','/').replace(/^dist/,''))

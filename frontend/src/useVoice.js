@@ -17,6 +17,7 @@ export default function useVoice({game,paused,mic,sound,style,voiceURI,onAnswer,
   const [notice,setNotice]=useState('')
   const [voices,setVoices]=useState(indonesianVoices)
   const active=useRef(null)
+  const mouth=useRef(null)
   const speech=window.speechSynthesis
   const answer=useEffectEvent(onAnswer)
   const next=useEffectEvent(onNext)
@@ -81,7 +82,7 @@ export default function useVoice({game,paused,mic,sound,style,voiceURI,onAnswer,
       job.cancelAudio=playRecording(line,speed,started,()=>ended(),()=>{
         if(job.message)ended(true)
         else device()
-      })
+      },mouth)
     }
     function device(){
       if(!speech||!window.SpeechSynthesisUtterance)return ended(true)
@@ -146,5 +147,5 @@ export default function useVoice({game,paused,mic,sound,style,voiceURI,onAnswer,
     return stop
   },[game,paused,mic,sound,style,voiceURI])
 
-  return {state,notice,voices,preview:speak,stop}
+  return {state,notice,voices,preview:speak,stop,mouth}
 }
