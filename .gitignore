@@ -1,0 +1,11 @@
+.env*
+.venv/
+__pycache__/
+node_modules/
+*.log
+*.wav
+*.mp3
+.DS_Store
+.pytest_cache/
+.coverage
+

@@ -1,0 +1,25 @@
+name: Uji Lumi
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm --prefix frontend ci
+      - run: npm --prefix frontend run build
+      - run: npm --prefix frontend test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python model-ai/train.py && git diff --exit-code model-ai/artifacts
+      - run: python -m unittest tests.test_api
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m tests.browser
