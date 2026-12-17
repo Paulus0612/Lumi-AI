@@ -1,5 +1,6 @@
 """Build self-contained test packages from the same production React code."""
 import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
@@ -88,7 +89,19 @@ if __name__ == '__main__':
     with tempfile.TemporaryDirectory(dir=WORK) as temp:
         folder = Path(temp)
         web = bundle(folder)
+        outputs = []
         for builder in [windows, android]:
             if len(sys.argv)==1 or builder.__name__ in sys.argv:
                 result = builder(folder, web)
                 print(result,hashlib.sha256(result.read_bytes()).hexdigest(),flush=True)
+                outputs.append(result)
+        if len(outputs)==2:
+            version = json.loads((ROOT/'frontend/package.json').read_text(encoding='utf8'))['version']
+            archive = OUT / ('v'+version)
+            archive.mkdir(exist_ok=True)
+            checksums = []
+            for binary in outputs:
+                shutil.copy2(binary, archive/binary.name)
+                checksums.append(hashlib.sha256(binary.read_bytes()).hexdigest()+'  '+binary.name+'\n')
+            (archive/'SHA256SUMS.txt').write_bytes(''.join(checksums).encode('ascii'))
+            shutil.copy2(archive/'SHA256SUMS.txt', OUT/'SHA256SUMS.txt')

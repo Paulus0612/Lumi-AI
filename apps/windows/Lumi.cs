@@ -11,7 +11,7 @@ using System.Threading;
 using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Lumi AI")]
-[assembly: AssemblyVersion("2.1.0.0")]
+[assembly: AssemblyVersion("2.2.0.0")]
 [assembly: AssemblyProduct("Lumi AI")]
 
 class Lumi {
@@ -95,7 +95,7 @@ class Lumi {
             worker.Start();
             try {
                 var browser=Browser();
-                if(verify)Thread.Sleep(35000);
+                if(verify)Thread.Sleep(90000);
                 else {
                     var profile=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"LumiAI","Browser");
                     var options="--app=http://"+Host+"/ --user-data-dir=\""+profile+"\" --no-first-run --no-default-browser-check --disable-background-mode";

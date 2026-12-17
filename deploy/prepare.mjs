@@ -30,7 +30,7 @@ if (service === 'web') {
       'package.json','package-lock.json','THIRD-PARTY-LICENSES.txt']) copy('frontend/'+path,path)
   copy('deploy/web.mjs','web.mjs')
   copy('deploy/build-web.mjs','build-web.mjs')
-  for(const fileName of ['Lumi-AI-Android.apk','Lumi-AI-Windows.exe']){
+  for(const fileName of ['Lumi-AI-Android.apk','Lumi-AI-Windows.exe','SHA256SUMS.txt']){
     copy('releases/'+fileName,'unduh/'+fileName)
   }
   const pkg=JSON.parse(read('frontend/package.json'))

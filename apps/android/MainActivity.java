@@ -19,6 +19,8 @@ import org.json.JSONObject;
 
 public final class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
+    private static final String GATEWAY = "lumi-device-paulus0612.vinc-9215.chatgpt.site";
+    private static final String PAIR_PAGE = "https://lumi-belajar-paulus0612.vinc-9215.chatgpt.site/#perangkat";
     private static final String ORIGIN = "https://" + HOST;
     private WebView page;
     private SpeechRecognizer listener;
@@ -45,14 +47,21 @@ public final class MainActivity extends Activity {
         settings.setAllowContentAccess(false);
         settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
-        // The bridge is exposed only to bundled files. No remote browsing or file URLs.
+        // Navigation stays local. Only the specific JSON endpoints below can use HTTPS.
         page.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest r) {
+                if (r.isForMainFrame() && r.hasGesture() && PAIR_PAGE.equals(r.getUrl().toString())) {
+                    try {startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl()));}
+                    catch (android.content.ActivityNotFoundException ignored) {}
+                }
                 return true;
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest r) {
                 Uri url = r.getUrl();
                 String path = url.getPath();
+                if (!r.isForMainFrame() && "https".equals(url.getScheme()) && GATEWAY.equals(url.getAuthority())
+                    && url.getQuery()==null && path!=null && path.matches("/api/(health|model|device/(pair|sync|unlink))")
+                    && r.getMethod().matches("GET|POST|OPTIONS")) return null;
                 if ("https".equals(url.getScheme()) && HOST.equals(url.getAuthority()) &&
                     path != null && !path.contains("..") && path.matches("/[A-Za-z0-9/_.-]*")) {
                     String file = path.equals("/") ? "index.html" : path.substring(1);

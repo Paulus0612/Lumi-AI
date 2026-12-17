@@ -1,5 +1,5 @@
 import {Fragment as ReactFragment,useEffect,useRef,useState} from 'react'
-import {encodeProgress,mergeProgress} from './progress.mjs'
+import {installed,hosted,webAddress} from './service.mjs'
 import {Account,ParentAccess} from './Auth.jsx'
 import Icon from './Icon.jsx'
 import {topics} from './brain.mjs'
@@ -31,40 +31,61 @@ function VoicePicker({name,voice,config,change}){
   </>
 }
 
-function CloudProgress({log,save}){
-  const [status,setStatus]=useState('')
-  const [busy,setBusy]=useState(false)
-  async function sync(method){
-    if(method==='PUT'&&!confirm('Ganti cadangan di akun ini dengan progres di perangkat ini?'))return
-    if(method==='DELETE'&&!confirm('Hapus cadangan dari akun ini? Progres perangkat tetap ada.'))return
-    setBusy(true)
-    try{
-      const options={method,cache:'no-store'}
-      if(method==='PUT'){
-        options.headers={'Content-Type':'application/json'}
-        options.body=JSON.stringify({words:encodeProgress(log)})
-      }
-      const res=await fetch('/api/progress',options)
-      if(!res.ok)throw Error()
-      const data=await res.json()
-      if(method==='GET'){
-        if(data.words===null)return setStatus('Belum ada cadangan di akun ini.')
-        save(mergeProgress(log,data.words))
-        setStatus('Progres sudah digabungkan.')
-      }else setStatus(method==='PUT'?'Cadangan tersimpan.':'Cadangan terhapus.')
-    }catch{setStatus('Cadangan tidak tersedia. Periksa koneksi dan akun pendamping.')}
-    finally{setBusy(false)}
+function Connection({services}){
+  const {source,code,count,message,busy,perform}=services
+  const [value,setValue]=useState('')
+  const connected=count>0
+  const normalized=value.replace(/[ -]/g,'').toUpperCase()
+  const valid=/^[A-HJ-NP-Z2-9]{12}$/.test(normalized)
+  function button(action,label,confirmation){
+    return <button type="button" id={'cloud-'+action} disabled={busy} onClick={()=>{
+      if(!confirmation||confirm(confirmation))perform(action)
+    }}>{label}</button>
   }
-  return <>
-    <h3>Cadangan akun</h3>
-    <p>Opsional. Simpan hanya penanda kata yang sudah cocok ke akun pendamping. Progres perangkat tetap terpisah.</p>
-    <div className="backup">{Object.entries({PUT:'Simpan',GET:'Pulihkan',DELETE:'Hapus cadangan'}).map(([method,label])=>
-      <button key={method} disabled={busy} onClick={()=>sync(method)}>{label}</button>)}</div>
-    <p role="status">{status}</p>
-  </>
+  return <section className="connection" id="perangkat">
+    <h3>Hubungkan perangkat</h3>
+    <p className="service-info">Lumi AI 2.2.0 · {source}</p>
+    <strong>{connected?(installed?'Terhubung ke akun pendamping':count+' perangkat terhubung'):'Belum ada perangkat terhubung'}</strong>
+    <p>Setelah terhubung, progres kata dari web dan aplikasi digabung otomatis di akun pendamping. Nama, suara dan PIN tidak ikut dikirim.</p>
+    {installed&&!connected&&<>
+      <p>Buka <a href={webAddress} target={window.LumiAndroid?'_self':'_blank'} rel="noopener noreferrer">web Lumi AI</a> dengan akun pendamping. Di menu Pendamping, pilih <b>Buat kode</b>.</p>
+      <form onSubmit={e=>{
+        e.preventDefault()
+        if(valid&&!busy){perform('pair',normalized);setValue('')}
+      }}>
+        <label>Kode dari web
+          <input id="pair-code" value={value} spellCheck={false} autoComplete="off"
+            autoCapitalize="characters" placeholder="XXXX-XXXX-XXXX" maxLength={16}
+            onChange={e=>setValue(e.target.value.toUpperCase())}/>
+        </label>
+        <button id="cloud-pair" disabled={busy||!valid}>Hubungkan dan gabungkan progres</button>
+      </form>
+    </>}
+    {hosted&&<>
+      {code&&<div className="pairing">
+        <output id="device-code">{code.code.match(/.{4}/g).join('-')}</output>
+        Masukkan di menu Pendamping pada satu perangkat tepercaya. Berlaku 5 menit. Rahasiakan kode ini.
+      </div>}
+      {button('issue',code?'Buat kode baru':'Buat kode')}
+    </>}
+    <div className="backup">
+      {button('check',connected?'Sinkronkan sekarang':'Periksa koneksi')}
+      {(connected||code)&&button('unlink',installed?'Lepas perangkat':'Cabut semua akses',
+        installed?'Putuskan sinkronisasi perangkat ini? Progres lokal tetap ada.':'Cabut akses semua perangkat dan batalkan kode aktif?')}
+    </div>
+    {hosted&&<>
+      <h3>Cadangan akun</h3>
+      <div className="backup">
+        {!connected&&button('save','Simpan','Ganti cadangan dengan progres perangkat ini?')}
+        {button('restore','Pulihkan')}
+        {button('delete','Hapus cadangan','Hapus cadangan dan cabut semua koneksi perangkat? Progres lokal tetap ada.')}
+      </div>
+    </>}
+    <p role="status" id="cloud-status">{busy?'Menghubungkan…':message}</p>
+  </section>
 }
 
-function Progress({log,save}){
+function Progress({log,save,services}){
   return <>
     <h3>Aktivitas di perangkat ini</h3>
     <p>Kata berbeda yang dicocokkan lewat suara, teks, atau gambar.</p>
@@ -72,12 +93,12 @@ function Progress({log,save}){
       const n=log[name]?.length||0
       return <label key={name}>{name} {n}/{rows.length}<progress max={rows.length} value={n}/></label>
     })}</div>
-    <button id="clear" onClick={()=>{if(confirm('Hapus seluruh progres di perangkat ini?'))save({})}}>Hapus progres</button>
-    {import.meta.env.MODE==='hosted'&&<CloudProgress {...{log,save}}/>}
+    {!services.count&&<button id="clear" onClick={()=>{if(confirm('Hapus seluruh progres di perangkat ini?'))save({})}}>Hapus progres</button>}
+    {services.count>0&&<p>Lepas koneksi dahulu jika ingin menghapus progres lokal.</p>}
   </>
 }
 
-export default function Settings({kind,close,begin,update,settings,config,change,voice,name,log,save}){
+export default function Settings({kind,close,begin,update,settings,config,change,voice,name,log,save,services}){
   const dialog=useRef(null)
   useEffect(()=>{
     const el=dialog.current
@@ -97,7 +118,8 @@ export default function Settings({kind,close,begin,update,settings,config,change
     <button className="round dismiss" aria-label="Tutup" onClick={close}><Icon name="x"/></button>
     <h2 id="title">{consent?'Izin pendamping':parent?'Untuk pendamping':'Suara '+name}</h2>
     <Access>
-    {parent&&import.meta.env.MODE==='hosted'&&<Account/>}
+    {parent&&hosted&&<Account/>}
+    {parent&&(installed||hosted)&&<Connection services={services}/>}
     {(consent||parent)&&<>
       <p>{name} akan menanyakan nama panggilan untuk sesi ini. Sebut satu kata atau katakan “lewati”. Nama tidak masuk ke cadangan.</p>
       <p>Mikrofon mendengarkan otomatis setiap giliran. Layanan suara perangkat bisa memproses audio secara daring. Lumi AI tidak menyimpan audio atau transkrip.</p>
@@ -130,13 +152,14 @@ export default function Settings({kind,close,begin,update,settings,config,change
     {!consent&&<>
       {toggle('sound','Bacakan jawaban '+name)}
       <VoicePicker {...{name,voice,config,change}}/>
-      {parent&&<Progress {...{log,save}}/>}
+      {parent&&<Progress {...{log,save,services}}/>}
       {parent&&import.meta.env.MODE==='hosted'&&<>
-        <h3>Unduh aplikasi uji</h3>
-        <p>Untuk Android 8 ke atas atau Windows dengan Chrome atau Edge. Aplikasi menyimpan progres di perangkat ini.</p>
+        <h3>Unduh versi 2.2.0</h3>
+        <p>Untuk Android 8 ke atas atau Windows dengan Chrome atau Edge. Hubungkan aplikasi memakai kode di atas agar progres ikut tersinkron.</p>
         <div className="account">
           <a href="/unduh/Lumi-AI-Android.apk" download>Android · APK</a>
           <a href="/unduh/Lumi-AI-Windows.exe" download>Windows · EXE</a>
+          <a href="/unduh/SHA256SUMS.txt" download>SHA-256</a>
         </div>
       </>}
       <button className="primary" id="close" onClick={close}>Selesai</button>

@@ -7,3 +7,16 @@
 .account{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:18px;background:#f2edff;padding:12px;border-radius:20px}
 .account button:not(.primary),.account a{background:#fff;padding:10px;border-radius:12px;color:#542da9}
 .account .pin{width:100%}
+.connection{margin:16px 0;padding:16px;background:#f3f0ff;border-radius:22px}
+.connection h3{font-size:21px;margin:4px 0 10px}
+.connection a,.connection strong{color:#5633b6}
+.connection p{margin:9px 0}
+.connection form{display:grid;justify-content:stretch;gap:10px}
+.connection button{background:white;padding:11px 14px;white-space:normal}
+.connection button:disabled{opacity:.65;cursor:default}
+.connection .backup{gap:8px;margin:10px 0}
+.connection #cloud-pair,.connection #cloud-issue{background:#6938d8;color:white}
+.connection #pair-code{display:block;width:100%;font-size:17px;padding:12px;text-align:center;letter-spacing:.08em;margin-top:7px}
+.connection .pairing{margin-bottom:12px}
+.connection output{display:block;padding:10px 0;text-align:center;color:#41268b;background:white;border-radius:14px;font:bold clamp(16px,4.8vw,22px)/1.4 monospace;margin-bottom:10px}
+.connection .service-info{font-size:14px}

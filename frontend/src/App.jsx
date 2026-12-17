@@ -6,6 +6,7 @@ import {friends,friendFrom,previewLine,welcome,prompt,advance,answerTurn,finish}
 import {styleFrom,voicePrompts} from './conversation.mjs'
 import {styles,supportsMic} from './voiceConfig.js'
 import useVoice from './useVoice.js'
+import useServices from './useServices.js'
 import {unlockAudio} from './recordings.js'
 import Character from './Character.jsx'
 import Landscape from './Landscape.jsx'
@@ -148,11 +149,11 @@ export default function App(){
   const [game,setGame]=useState(null)
   const [deadline,setDeadline]=useState(0)
   const [left,setLeft]=useState(0)
-  const [modal,setModal]=useState('')
+  const [modal,setModal]=useState(()=>import.meta.env.MODE==='hosted'&&location.hash==='#perangkat'?'parent':'')
   const [interrupted,setInterrupted]=useState(false)
   const [mic,setMic]=useState(false)
   const [issue,setIssue]=useState('')
-  const model=useRef(null)
+  const services=useServices(log,data=>save(progressKey,data))
   const {duration,sound,allow,camera,chat,mode}=settings
   const team=mode==='Di TK'
   const done=game?.stage==='done'
@@ -170,9 +171,6 @@ export default function App(){
     if(game&&!done)setInterrupted(true)
   })
   useEffect(()=>{
-    fetch('/api/model').then(r=>r.json()).then(m=>{
-      if(m.version===1&&m.rows?.length&&m.vocab?.length)model.current=m
-    }).catch(()=>{})
     const visibility=()=>{if(document.hidden)hide()}
     const leave=()=>{hide();resetMedia()}
     document.addEventListener('visibilitychange',visibility)
@@ -275,7 +273,7 @@ export default function App(){
       save(voiceKey,{...preferences,[name]:{...config,style}})
       return setGame({...game,askingName:false,address:null,reaction:'smile',line:voicePrompts[style]+' '+prompt(game)})
     }
-    const result=answerTurn(game,value,{name,log,chat,team,model:model.current})
+    const result=answerTurn(game,value,{name,log,chat,team,model:services.model.current})
     if(!result||result.stage==='done')return end(result)
     const praise=game.stage==='guess'&&['chat','answered'].includes(result.stage)
     if(praise){
@@ -308,7 +306,7 @@ export default function App(){
         <Call {...{game,name,nickname,voice,mic,issue,answer,next,toggleMic,interrupted}} home={()=>end(null)}
           showCamera={camera&&!done&&!paused} resume={()=>setInterrupted(false)}/>}
     </main>
-    {modal&&<Settings kind={modal} close={()=>open('')} {...{name,begin,settings,update,config,voice,log}}
+    {modal&&<Settings kind={modal} close={()=>open('')} {...{name,begin,settings,update,config,voice,log,services}}
       save={data=>save(progressKey,data)} change={patch=>save(voiceKey,{...preferences,[name]:{...config,...patch}})}/>}
   </div>
 }

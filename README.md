@@ -5,7 +5,8 @@ Aplikasi web dan PWA berbahasa Indonesia untuk latihan kosakata bersama pendampi
 ## Web dan aplikasi
 
 - [Buka web privat Lumi AI](https://lumi-belajar-paulus0612.vinc-9215.chatgpt.site) memakai akun ChatGPT pemilik. [Daftar layanan dan alamat hosting](docs/HOSTING.md) memuat backend, model dan D1.
-- Aplikasi Android dan Windows berada di `releases/Lumi-AI-Android.apk` dan `releases/Lumi-AI-Windows.exe` sesudah build. Baca [panduan instalasi dan build](apps/README.md). Paket uji menyertakan klip dan model lokal. Progres aplikasi terpisah dari cadangan web.
+- Rilis uji **2.2.0** tersedia sebagai [APK Android](https://lumi-belajar-paulus0612.vinc-9215.chatgpt.site/unduh/Lumi-AI-Android.apk) dan [EXE Windows](https://lumi-belajar-paulus0612.vinc-9215.chatgpt.site/unduh/Lumi-AI-Windows.exe). Build lengkap menaruh kedua paket dan pemeriksaan SHA-256 di `releases/v2.2.0/`. Baca [panduan instalasi dan build](apps/README.md).
+- Kedua aplikasi mengambil model dari backend melalui [penghubung perangkat](https://lumi-device-paulus0612.vinc-9215.chatgpt.site/api/health) dan memakai salinan bawaan jika luring. Untuk menyinkronkan progres dengan web, buka [Pendamping di web](https://lumi-belajar-paulus0612.vinc-9215.chatgpt.site/#perangkat), pilih **Buat kode**, lalu masukkan kode di **Pendamping** pada aplikasi. Gunakan kode baru untuk setiap perangkat.
 - Setelah persetujuan pendamping, sebut nama panggilan satu kata saat diminta, misalnya “Davin”. Ucapkan “panggil aku Davi” untuk mengoreksi atau “lewati” untuk langsung bermain. Nama dipakai sampai sesi berakhir, tanpa formulir akun anak. Nama hanya untuk sapaan. PIN lokal mengunci menu **Pendamping** di APK dan EXE.
 
 ## Coba di Windows
