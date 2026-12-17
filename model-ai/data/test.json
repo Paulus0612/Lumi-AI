@@ -2,5 +2,10 @@
  "help":["lumi aku bingung","tolong bantu","aku belum tahu lumi","boleh kasih petunjuk"],
  "repeat":["ulangi lagi","tolong ulang","sekali lagi lumi","bisa diulang lagi"],
  "stop":["lumi aku capek","aku mau berhenti dulu","aku sudah lelah","cukup dulu lumi"],
- "answer":["apel merah","aku suka pisang","merah muda","aku lihat kucing","apa kabar","aku","aku mau","tolong","biru","apel"]
+ "meet":["siapa nama kamu ya","yuk kenalan dulu"],
+ "favorite":["apa sih hobimu","kamu paling suka apa ya"],
+ "talk":["aku mau ngobrol aja","ngobrol yuk"],
+ "cheer":["ayo kita melompat","bisa joget"],
+ "wave":["lambaikan tangan dong","yuk tos"],
+ "answer":["apel merah","aku suka pisang","merah muda","aku lihat kucing","apa kabar","aku","aku mau","tolong","biru","apel","jangan lompat"]
 }

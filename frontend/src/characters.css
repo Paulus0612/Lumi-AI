@@ -24,3 +24,22 @@
 @keyframes blink{0%,42%,46%,93%,98%,100%{transform:scaleY(1)}44%,96%{transform:scaleY(.065)}}
 @keyframes wiggle{0%,44%,68%,100%{transform:rotate(0)}52%,62%{transform:rotate(-7deg)}58%{transform:rotate(3deg)}}
 @keyframes talk{0%,100%{transform:scale(.72,.13)}23%{transform:scale(.9,1.13)}47%{transform:scale(.98,.35)}75%{transform:scale(.71,.88)}}
+.smiling-eye{opacity:0}
+.brow{transform-origin:55px 165px;transition:transform .28s}
+.listening .brow{transform:translateY(-7px) rotate(5deg)}
+.listening .body{animation:lean 2.4s ease-in-out infinite}
+.character.care .brow{transform:rotate(24deg)}
+.care:not(.listening) .head{animation:care 3s ease-in-out infinite}
+.cheer .body{animation:jump .69s ease-in-out 3,breathe var(--beat) ease-in-out 2.07s infinite}
+.Bimo.cheer .body{animation-name:dance,breathe}
+.Miko.cheer .body{animation-name:sway,breathe}
+.cheer .eye,.smile .eye{animation:close-eyes 1.5s,blink 5.1s 1.5s infinite}
+.cheer .smiling-eye,.smile .smiling-eye{animation:grin 1.5s}
+.cheer .wave{animation-duration:1.45s}
+@keyframes lean{0%,100%{transform:scale(1.02)}50%{transform:scale(1.054) translateY(3px)}}
+@keyframes care{50%{transform:rotate(6deg) translateY(8px)}}
+@keyframes jump{15%{transform:scale(1.03,.94)}46%{transform:translateY(-27px) rotate(-5deg)}78%{transform:scale(1.04,.95)}}
+@keyframes dance{25%{transform:rotate(9deg) translateY(5px)}75%{transform:rotate(-9deg) translateY(5px)}}
+@keyframes sway{25%{transform:translate(-12px,-13px) rotate(-4deg)}75%{transform:translate(12px,-13px) rotate(4deg)}}
+@keyframes close-eyes{15%,65%{opacity:0}0%,8%,75%,100%{opacity:1}}
+@keyframes grin{15%,65%{opacity:1}0%,8%,75%,100%{opacity:0}}

@@ -1,5 +1,10 @@
 {
  "help":["bantu","bantu aku","tolong bantu aku","aku tidak tahu","aku belum tahu","gak tahu","kasih petunjuk","berikan petunjuk","aku bingung","tolong kasih contoh","aku butuh bantuan","lumi bantu aku"],
  "repeat":["ulangi","ulang","coba ulangi","ulang pertanyaan","tolong ulangi","bisa diulang","sekali lagi","aku mau dengar lagi","kurang jelas","aku tidak dengar","ulang lagi","lumi ulangi"],
- "stop":["berhenti","selesai","aku mau berhenti","kembali","aku capek","aku lelah","aku mau istirahat","kembali ke beranda","cukup dulu","aku mau selesai","sudah cukup","aku mau pulang"]
+ "stop":["berhenti","selesai","aku mau berhenti","kembali","aku capek","aku lelah","aku mau istirahat","kembali ke beranda","cukup dulu","aku mau selesai","sudah cukup","aku mau pulang","akhiri panggilan","tutup telepon","sampai jumpa"],
+ "meet":["siapa namamu","siapa nama kamu","kenalan yuk","boleh kenalan","kamu hewan apa","kamu siapa","kenalkan dirimu"],
+ "favorite":["apa kesukaanmu","kamu paling suka apa","kamu suka apa","apa hobimu","hobi kamu apa","permainan kesukaanmu apa"],
+ "talk":["ngobrol","yuk ngobrol","mau ngobrol","ayo bercerita","temani aku ngobrol","aku mau cerita","aku mau mengobrol","aku mau ngobrol"],
+ "cheer":["ayo melompat","lompat dong","coba lompat","ayo menari","joget dong","bisa menari","bisa lompat","ayo joget","bisa joget dong"],
+ "wave":["dadah tangan","lambaikan tangan","coba melambai","melambai dong","tos dulu","tos yuk"]
 }

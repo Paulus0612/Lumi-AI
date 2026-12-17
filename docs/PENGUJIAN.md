@@ -5,8 +5,13 @@ Gunakan data simulasi dan suara orang dewasa. Catat perangkat, versi OS, peramba
 | Langkah | Hasil yang diharapkan |
 |---|---|
 | Buka halaman dan pilih Lumi, Bimo, lalu Miko | Masing-masing menyapa dan menggerakkan mulut. Tidak ada permintaan mikrofon atau kamera |
-| Pilih Suara lalu coba empat gaya dan muat ulang | Nada dan tempo berubah. Gaya tersimpan untuk karakter tersebut |
+| Pilih Suara lalu coba lima gaya dan muat ulang | Nada, tempo atau efek berubah. Gaya tersimpan untuk karakter tersebut |
 | Tekan Mulai Belajar tanpa persetujuan sebelumnya | Pendamping memilih izin sesi atau main tanpa mikrofon |
+| Sebut “Davin” setelah bunyi pendek. Lalu ucapkan “panggil aku Davi” | Sapaan berikutnya menggunakan Davi. Nama hanya berada di sesi ini |
+| Katakan “keluar”, lalu mulai sesi baru | Nama sebelumnya tidak muncul. Katakan “lewati” untuk melanjutkan tanpa nama |
+| Ucapkan “ngobrol”, “ayo lompat”, “tos”, “apa itu gajah”, lalu “tidak suka” | Karakter bereaksi dan mengingat konteks pertanyaan tentang gajah |
+| Ucapkan “suara robot” dan “suara lembut” atau ganti karakter di tengah latihan | Gambar tetap sama, suara berubah |
+| Setelah pendamping mengizinkan mikrofon, ucapkan “aku mau belajar sama Miko” sebelum memilih topik | Miko menyapa dengan gaya suaranya sendiri. Gerak mulut mengikuti volume suara bawaan |
 | Izinkan mikrofon. Setelah sapaan, katakan “aku mau belajar hewan” | Karakter menyelesaikan sapaan sebelum mendengar. Gambar hewan tampil tanpa mengetuk |
 | Katakan “siapa kamu”, “ulangi”, lalu “bantu aku” | Karakter menjawab sesuai identitas, mengulang dan memberi contoh jawaban |
 | Tebak lima gambar dan jawab pertanyaan kesukaan lewat suara | Sesi berlanjut tanpa ketuk. Saat selesai mikrofon dan kamera mati. Progres memuat kata yang cocok |
@@ -22,6 +27,6 @@ Gunakan data simulasi dan suara orang dewasa. Catat perangkat, versi OS, peramba
 | Buka build produksi sampai cache siap, matikan koneksi lalu muat ulang | Karakter, gambar dan suara bawaan masih berfungsi. Gunakan pilihan sentuh |
 | Aktifkan preferensi gerakan terbatas | Animasi berhenti dan indikator teks tetap menandai giliran |
 
-Jalankan `npm --prefix frontend test`, `npm --prefix frontend run build`, `python -m unittest tests.test_api` dan `python -m tests.browser` dari akar proyek. Tes browser memakai Chromium Playwright atau lokasi browser dari `CHROME_PATH`. Tes memutar klip lokal lewat Web Audio dan menyimulasikan masukan mikrofon, kamera dan pilihan suara sistem.
+Jalankan `npm --prefix frontend test`, `npm --prefix frontend run build`, `python -m unittest tests.test_api` dan `python -m tests.browser` dari akar proyek. Tes browser memakai Chromium Playwright atau lokasi browser dari `CHROME_PATH`. Tes memutar klip lokal lewat Web Audio dan menyimulasikan masukan mikrofon, kamera dan pilihan suara sistem. Setelah build kedua paket di Windows, jalankan `python -m tests.packages`. Tes ini menjalankan server EXE, membandingkan aset APK, dan menyimulasikan pengenalan nama dengan jembatan Android. Uji mikrofon, kamera, dialog izin dan keluaran suara kembali pada perangkat asli.
 
 Periksa pelafalan dan pergantian giliran secara langsung dengan volume dan kebisingan berbeda. Catat kegagalan pengenalan sebagai masalah sistem. Sebelum distribusi, lakukan evaluasi terpisah dengan ahli pendidikan anak dan pemeriksaan privasi layanan suara.

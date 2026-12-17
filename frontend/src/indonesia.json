@@ -15,1140 +15,1248 @@
     35264,
     46705
   ],
-  "Aku belum yakin.": [
+  "Aku akan bicara dengan lembut.": [
     46705,
-    56266
+    60811
+  ],
+  "Aku belum yakin.": [
+    60811,
+    70372
+  ],
+  "Aku beruang.": [
+    70372,
+    77895
+  ],
+  "Aku boleh panggil kamu siapa?": [
+    77895,
+    90747
+  ],
+  "Aku kelinci.": [
+    90747,
+    98583
   ],
   "Aku masih di sini.": [
-    56266,
-    65983
+    98583,
+    108300
+  ],
+  "Aku menari sambil menggoyangkan ekorku!": [
+    108300,
+    126324
   ],
   "Aku senang karena kita bisa bermain bersama!": [
-    65983,
-    84948
+    126324,
+    145289
   ],
   "Aku suka alpukat!": [
-    84948,
-    94038
+    145289,
+    154379
   ],
   "Aku suka anggur!": [
-    94038,
-    102972
+    154379,
+    163313
   ],
   "Aku suka anjing!": [
-    102972,
-    112376
+    163313,
+    172717
   ],
   "Aku suka apel!": [
-    112376,
-    121310
+    172717,
+    181651
   ],
   "Aku suka ayam!": [
-    121310,
-    130087
+    181651,
+    190428
   ],
   "Aku suka bebek!": [
-    130087,
-    138237
+    190428,
+    198578
+  ],
+  "Aku suka bergoyang ke kiri dan ke kanan!": [
+    198578,
+    216759
   ],
   "Aku suka bermain bola!": [
-    138237,
-    149678
+    216759,
+    228200
   ],
   "Aku suka gajah!": [
-    149678,
-    158768
+    228200,
+    237290
   ],
   "Aku suka ikan!": [
-    158768,
-    167702
+    237290,
+    246224
   ],
   "Aku suka jeruk!": [
-    167702,
-    175852
+    246224,
+    254374
   ],
   "Aku suka kelinci!": [
-    175852,
-    185726
+    254374,
+    264248
   ],
   "Aku suka kucing!": [
-    185726,
-    195443
+    264248,
+    273965
   ],
   "Aku suka kupu-kupu!": [
-    195443,
-    206414
+    273965,
+    284936
   ],
   "Aku suka kura-kura!": [
-    206414,
-    217228
+    284936,
+    295750
   ],
   "Aku suka madu!": [
-    217228,
-    226162
+    295750,
+    304684
   ],
   "Aku suka mangga!": [
-    226162,
-    235409
+    304684,
+    313931
   ],
   "Aku suka melompat!": [
-    235409,
-    244343
+    313931,
+    322865
   ],
   "Aku suka nanas!": [
-    244343,
-    254531
+    322865,
+    333053
   ],
   "Aku suka pir!": [
-    254531,
-    262681
+    333053,
+    341203
   ],
   "Aku suka pisang!": [
-    262681,
-    271771
+    341203,
+    350293
   ],
   "Aku suka sapi!": [
-    271771,
-    281332
+    350293,
+    359854
   ],
   "Aku suka semangka!": [
-    281332,
-    291520
+    359854,
+    370042
   ],
   "Aku suka stroberi!": [
-    291520,
-    301551
+    370042,
+    380073
   ],
   "Aku suka warna biru!": [
-    301551,
-    312522
+    380073,
+    391044
   ],
   "Aku suka warna cokelat!": [
-    312522,
-    324120
+    391044,
+    402642
   ],
   "Aku suka warna hijau!": [
-    324120,
-    336188
+    402642,
+    414710
   ],
   "Aku suka warna hitam!": [
-    336188,
-    347629
+    414710,
+    426151
   ],
   "Aku suka warna jingga!": [
-    347629,
-    358757
+    426151,
+    437279
   ],
   "Aku suka warna kuning!": [
-    358757,
-    370198
+    437279,
+    448720
   ],
   "Aku suka warna merah muda!": [
-    370198,
-    383207
+    448720,
+    461729
   ],
   "Aku suka warna merah!": [
-    383207,
-    394335
+    461729,
+    472857
   ],
   "Aku suka warna putih!": [
-    394335,
-    405306
+    472857,
+    483828
   ],
   "Aku suka warna ungu!": [
-    405306,
-    416591
+    483828,
+    495113
   ],
   "Aku teman belajar dari komputer.": [
-    416591,
-    432734
+    495113,
+    511256
   ],
   "Anaknya berbunyi ciap-ciap.": [
-    432734,
-    445586
+    511256,
+    524108
   ],
   "Asyik!": [
-    445586,
-    449818
+    524108,
+    528340
   ],
   "Asyik, aku juga senang bermain denganmu!": [
-    449818,
-    468156
+    528340,
+    546678
+  ],
+  "Atau bilang, belajar hewan!": [
+    546678,
+    560941
   ],
   "Bilang berhenti kalau mau istirahat.": [
-    468156,
-    483359
+    560941,
+    576144
+  ],
+  "Bilang keluar untuk selesai, ya.": [
+    576144,
+    589936
+  ],
+  "Bilang ngobrol, hewan, buah, atau warna.": [
+    589936,
+    609841
+  ],
+  "Bip, bip!": [
+    609841,
+    615640
   ],
   "Boleh, kok.": [
-    483359,
-    490569
+    615640,
+    622850
   ],
   "Buah bulat yang bisa diperas jadi jus.": [
-    490569,
-    507966
+    622850,
+    640247
   ],
   "Buah kecil yang tumbuh bergerombol.": [
-    507966,
-    524423
+    640247,
+    656704
   ],
   "Buah manis dengan satu biji besar.": [
-    524423,
-    540096
+    656704,
+    672377
   ],
   "Buah merah dengan bintik kecil.": [
-    540096,
-    554202
+    672377,
+    686483
   ],
   "Buah merah yang renyah.": [
-    554202,
-    564703
+    686483,
+    696984
   ],
   "Buah yang bagian bawahnya lebih lebar.": [
-    564703,
-    580846
+    696984,
+    713127
   ],
   "Buah yang punya mahkota daun.": [
-    580846,
-    594952
+    713127,
+    727233
   ],
   "Coba bilang sekali lagi, ya.": [
-    594952,
-    608431
+    727233,
+    740712
+  ],
+  "Coba bilang, apa itu gajah?": [
+    740712,
+    753251
   ],
   "Coba lihat lagi.": [
-    608431,
-    617521
+    753251,
+    762341
   ],
   "Coba lihat!": [
-    617521,
-    623947
+    762341,
+    768767
   ],
   "Coba sebut namanya.": [
-    623947,
-    634135
+    768767,
+    778955
   ],
   "Daging buahnya hijau lembut.": [
-    634135,
-    648398
+    778955,
+    793218
   ],
   "Giliran teman berikutnya.": [
-    648398,
-    661093
+    793218,
+    805913
   ],
   "Hai juga!": [
-    661093,
-    668303
+    805913,
+    813123
   ],
   "Halo, aku Bimo!": [
-    668303,
-    678647
+    813123,
+    823467
   ],
   "Halo, aku Lumi!": [
-    678647,
-    689305
+    823467,
+    834125
   ],
   "Halo, aku Miko!": [
-    689305,
-    700433
+    834125,
+    845253
+  ],
+  "Hari ini kamu merasa senang, sedih, atau mengantuk?": [
+    845253,
+    867509
   ],
   "Hewan ini berbunyi meong.": [
-    700433,
-    713598
+    867509,
+    880674
   ],
   "Hewan ini berbunyi moo.": [
-    713598,
-    726607
+    880674,
+    893683
   ],
   "Hewan ini berenang dengan sirip.": [
-    726607,
-    740713
+    893683,
+    907789
   ],
   "Hewan ini bersuara wek-wek.": [
-    740713,
-    754349
+    907789,
+    921425
   ],
   "Hewan ini menggonggong.": [
-    754349,
-    765634
-  ],
-  "Hewan, buah, atau warna?": [
-    765634,
-    779113
+    921425,
+    932710
   ],
   "Hidungnya panjang, namanya belalai.": [
-    779113,
-    796824
+    932710,
+    950421
+  ],
+  "Hore!": [
+    950421,
+    955123
   ],
   "Hore, lima gambar selesai!": [
-    796824,
-    812027
+    955123,
+    970326
   ],
   "Ini alpukat.": [
-    812027,
-    819393
-  ],
-  "Ini anggur.": [
-    819393,
-    825976
-  ],
-  "Ini anjing.": [
-    825976,
-    833186
-  ],
-  "Ini apel.": [
-    833186,
-    840082
-  ],
-  "Ini ayam.": [
-    840082,
-    847292
-  ],
-  "Ini bebek.": [
-    847292,
-    853248
-  ],
-  "Ini biru.": [
-    853248,
-    859674
-  ],
-  "Ini buah apa?": [
-    859674,
-    867981
-  ],
-  "Ini cokelat.": [
-    867981,
-    874877
-  ],
-  "Ini gajah.": [
-    874877,
-    881460
-  ],
-  "Ini hewan apa?": [
-    881460,
-    890550
-  ],
-  "Ini hijau.": [
-    890550,
-    897760
-  ],
-  "Ini hitam.": [
-    897760,
-    904656
-  ],
-  "Ini ikan.": [
-    904656,
-    911395
-  ],
-  "Ini jeruk.": [
-    911395,
-    917037
-  ],
-  "Ini jingga.": [
-    917037,
-    923776
-  ],
-  "Ini kelinci.": [
-    923776,
-    931456
-  ],
-  "Ini kucing.": [
-    931456,
-    938666
-  ],
-  "Ini kuning.": [
-    938666,
-    945405
-  ],
-  "Ini kupu-kupu.": [
-    945405,
-    954025
-  ],
-  "Ini kura-kura.": [
-    954025,
-    962332
-  ],
-  "Ini mangga.": [
-    962332,
-    969385
-  ],
-  "Ini merah muda.": [
-    969385,
+    970326,
     977692
   ],
-  "Ini merah.": [
+  "Ini anggur.": [
     977692,
-    983961
+    984275
+  ],
+  "Ini anjing.": [
+    984275,
+    991485
+  ],
+  "Ini apel.": [
+    991485,
+    998381
+  ],
+  "Ini ayam.": [
+    998381,
+    1005591
+  ],
+  "Ini bebek.": [
+    1005591,
+    1011547
+  ],
+  "Ini biru.": [
+    1011547,
+    1017973
+  ],
+  "Ini buah apa?": [
+    1017973,
+    1026280
+  ],
+  "Ini cokelat.": [
+    1026280,
+    1033176
+  ],
+  "Ini gajah.": [
+    1033176,
+    1039759
+  ],
+  "Ini hewan apa?": [
+    1039759,
+    1048849
+  ],
+  "Ini hijau.": [
+    1048849,
+    1056059
+  ],
+  "Ini hitam.": [
+    1056059,
+    1062955
+  ],
+  "Ini ikan.": [
+    1062955,
+    1069694
+  ],
+  "Ini jeruk.": [
+    1069694,
+    1075336
+  ],
+  "Ini jingga.": [
+    1075336,
+    1082075
+  ],
+  "Ini kelinci.": [
+    1082075,
+    1089755
+  ],
+  "Ini kucing.": [
+    1089755,
+    1096965
+  ],
+  "Ini kuning.": [
+    1096965,
+    1103704
+  ],
+  "Ini kupu-kupu.": [
+    1103704,
+    1112324
+  ],
+  "Ini kura-kura.": [
+    1112324,
+    1120631
+  ],
+  "Ini mangga.": [
+    1120631,
+    1127684
+  ],
+  "Ini merah muda.": [
+    1127684,
+    1135991
+  ],
+  "Ini merah.": [
+    1135991,
+    1142260
   ],
   "Ini nanas.": [
-    983961,
-    991641
+    1142260,
+    1149940
   ],
   "Ini pir.": [
-    991641,
-    997597
+    1149940,
+    1155896
   ],
   "Ini pisang.": [
-    997597,
-    1004493
+    1155896,
+    1162792
   ],
   "Ini putih.": [
-    1004493,
-    1011076
+    1162792,
+    1169375
   ],
   "Ini sapi.": [
-    1011076,
-    1017972
+    1169375,
+    1176271
   ],
   "Ini semangka.": [
-    1017972,
-    1025652
+    1176271,
+    1183951
   ],
   "Ini stroberi.": [
-    1025652,
-    1033488
+    1183951,
+    1191787
+  ],
+  "Ini suara hangatku.": [
+    1191787,
+    1202445
   ],
   "Ini ungu.": [
-    1033488,
-    1040071
+    1202445,
+    1209028
   ],
   "Ini warna apa?": [
-    1040071,
-    1048691
+    1209028,
+    1217648
   ],
   "Iya, alpukat!": [
-    1048691,
-    1055901
+    1217648,
+    1224858
   ],
   "Iya, anggur!": [
-    1055901,
-    1063267
+    1224858,
+    1232224
   ],
   "Iya, anjing!": [
-    1063267,
-    1070477
+    1232224,
+    1239434
   ],
   "Iya, apel!": [
-    1070477,
-    1077687
+    1239434,
+    1246644
   ],
   "Iya, ayam!": [
-    1077687,
-    1084897
+    1246644,
+    1253854
   ],
   "Iya, bebek!": [
-    1084897,
-    1091480
+    1253854,
+    1260437
   ],
   "Iya, biru!": [
-    1091480,
-    1098690
+    1260437,
+    1267647
   ],
   "Iya, cokelat!": [
-    1098690,
-    1105743
+    1267647,
+    1274700
   ],
   "Iya, gajah!": [
-    1105743,
-    1112169
+    1274700,
+    1281126
   ],
   "Iya, hijau!": [
-    1112169,
-    1119849
+    1281126,
+    1288806
   ],
   "Iya, hitam!": [
-    1119849,
-    1127372
+    1288806,
+    1296329
   ],
   "Iya, ikan!": [
-    1127372,
-    1134425
+    1296329,
+    1303382
   ],
   "Iya, jeruk!": [
-    1134425,
-    1139910
+    1303382,
+    1308867
   ],
   "Iya, jingga!": [
-    1139910,
-    1146963
+    1308867,
+    1315920
   ],
   "Iya, kelinci!": [
-    1146963,
-    1154799
+    1315920,
+    1323756
   ],
   "Iya, kucing!": [
-    1154799,
-    1162479
+    1323756,
+    1331436
   ],
   "Iya, kuning!": [
-    1162479,
-    1169062
+    1331436,
+    1338019
   ],
   "Iya, kupu-kupu!": [
-    1169062,
-    1178309
+    1338019,
+    1347266
   ],
   "Iya, kura-kura!": [
-    1178309,
-    1186616
+    1347266,
+    1355573
   ],
   "Iya, mangga!": [
-    1186616,
-    1193669
+    1355573,
+    1362626
   ],
   "Iya, merah muda!": [
-    1193669,
-    1203073
+    1362626,
+    1372030
   ],
   "Iya, merah!": [
-    1203073,
-    1209029
+    1372030,
+    1377986
   ],
   "Iya, nanas!": [
-    1209029,
-    1217492
+    1377986,
+    1386449
   ],
   "Iya, pir!": [
-    1217492,
-    1223604
+    1386449,
+    1392561
   ],
   "Iya, pisang!": [
-    1223604,
-    1230970
+    1392561,
+    1399927
   ],
   "Iya, putih!": [
-    1230970,
-    1238180
+    1399927,
+    1407137
   ],
   "Iya, sapi!": [
-    1238180,
-    1245546
+    1407137,
+    1414503
   ],
   "Iya, semangka!": [
-    1245546,
-    1253539
+    1414503,
+    1422496
   ],
   "Iya, stroberi!": [
-    1253539,
-    1262159
+    1422496,
+    1431116
   ],
   "Iya, ungu!": [
-    1262159,
-    1269055
+    1431116,
+    1438012
+  ],
+  "Kalau mengantuk, kita bisa istirahat.": [
+    1438012,
+    1453842
   ],
   "Kamu bisa bilang suka, tidak suka, atau belum tahu.": [
-    1269055,
-    1290841
+    1453842,
+    1475628
+  ],
+  "Kamu mau tanya apa?": [
+    1475628,
+    1486286
   ],
   "Kamu suka alpukat?": [
-    1290841,
-    1299618
+    1486286,
+    1495063
   ],
   "Kamu suka anggur?": [
-    1299618,
-    1308395
+    1495063,
+    1503840
   ],
   "Kamu suka anjing?": [
-    1308395,
-    1317329
+    1503840,
+    1512774
   ],
   "Kamu suka apel?": [
-    1317329,
-    1325792
+    1512774,
+    1521237
   ],
   "Kamu suka ayam?": [
-    1325792,
-    1334255
+    1521237,
+    1529700
   ],
   "Kamu suka bebek?": [
-    1334255,
-    1341935
+    1529700,
+    1537380
   ],
   "Kamu suka gajah?": [
-    1341935,
-    1350555
+    1537380,
+    1546000
   ],
   "Kamu suka ikan?": [
-    1350555,
-    1358862
+    1546000,
+    1554307
   ],
   "Kamu suka jeruk?": [
-    1358862,
-    1366698
+    1554307,
+    1562143
   ],
   "Kamu suka kelinci?": [
-    1366698,
-    1375945
+    1562143,
+    1571390
   ],
   "Kamu suka kucing?": [
-    1375945,
-    1385035
+    1571390,
+    1580480
   ],
   "Kamu suka kupu-kupu?": [
-    1385035,
-    1395536
+    1580480,
+    1590981
   ],
   "Kamu suka kura-kura?": [
-    1395536,
-    1405880
+    1590981,
+    1601325
   ],
   "Kamu suka mangga?": [
-    1405880,
-    1414343
+    1601325,
+    1609788
   ],
   "Kamu suka nanas?": [
-    1414343,
-    1423904
+    1609788,
+    1619349
   ],
   "Kamu suka pir?": [
-    1423904,
-    1432054
+    1619349,
+    1627499
   ],
   "Kamu suka pisang?": [
-    1432054,
-    1440674
+    1627499,
+    1636119
   ],
   "Kamu suka sapi?": [
-    1440674,
-    1449451
+    1636119,
+    1644896
   ],
   "Kamu suka semangka?": [
-    1449451,
-    1458855
+    1644896,
+    1654300
   ],
   "Kamu suka stroberi?": [
-    1458855,
-    1468572
+    1654300,
+    1664017
   ],
   "Kamu suka warna biru?": [
-    1468572,
-    1479073
+    1664017,
+    1674518
   ],
   "Kamu suka warna cokelat?": [
-    1479073,
-    1489417
+    1674518,
+    1684862
   ],
   "Kamu suka warna hijau?": [
-    1489417,
-    1500702
+    1684862,
+    1696147
   ],
   "Kamu suka warna hitam?": [
-    1500702,
-    1511673
+    1696147,
+    1707118
   ],
   "Kamu suka warna jingga?": [
-    1511673,
-    1522644
+    1707118,
+    1718089
   ],
   "Kamu suka warna kuning?": [
-    1522644,
-    1533145
+    1718089,
+    1728590
   ],
   "Kamu suka warna merah muda?": [
-    1533145,
-    1545527
+    1728590,
+    1740972
   ],
   "Kamu suka warna merah?": [
-    1545527,
-    1556185
+    1740972,
+    1751630
   ],
   "Kamu suka warna putih?": [
-    1556185,
-    1566529
+    1751630,
+    1761974
   ],
   "Kamu suka warna ungu?": [
-    1566529,
-    1577030
+    1761974,
+    1772475
   ],
   "Kita bisa bilang, Aku belum tahu.": [
-    1577030,
-    1592546
+    1772475,
+    1787991
   ],
   "Kita bisa bilang, Aku tidak suka alpukat.": [
-    1592546,
-    1610100
+    1787991,
+    1805545
   ],
   "Kita bisa bilang, Aku tidak suka anggur.": [
-    1610100,
-    1626557
+    1805545,
+    1822002
   ],
   "Kita bisa bilang, Aku tidak suka anjing.": [
-    1626557,
-    1643484
+    1822002,
+    1838929
   ],
   "Kita bisa bilang, Aku tidak suka apel.": [
-    1643484,
-    1660411
+    1838929,
+    1855856
   ],
   "Kita bisa bilang, Aku tidak suka ayam.": [
-    1660411,
-    1677495
+    1855856,
+    1872940
   ],
   "Kita bisa bilang, Aku tidak suka bebek.": [
-    1677495,
-    1694109
+    1872940,
+    1889554
   ],
   "Kita bisa bilang, Aku tidak suka gajah.": [
-    1694109,
-    1710723
+    1889554,
+    1906168
   ],
   "Kita bisa bilang, Aku tidak suka ikan.": [
-    1710723,
-    1727337
+    1906168,
+    1922782
   ],
   "Kita bisa bilang, Aku tidak suka jeruk.": [
-    1727337,
-    1743324
+    1922782,
+    1938769
   ],
   "Kita bisa bilang, Aku tidak suka kelinci.": [
-    1743324,
-    1760094
+    1938769,
+    1955539
   ],
   "Kita bisa bilang, Aku tidak suka kucing.": [
-    1760094,
-    1777335
+    1955539,
+    1972780
   ],
   "Kita bisa bilang, Aku tidak suka kupu-kupu.": [
-    1777335,
-    1796613
+    1972780,
+    1992058
   ],
   "Kita bisa bilang, Aku tidak suka kura-kura.": [
-    1796613,
-    1815107
+    1992058,
+    2010552
   ],
   "Kita bisa bilang, Aku tidak suka mangga.": [
-    1815107,
-    1831564
+    2010552,
+    2027009
   ],
   "Kita bisa bilang, Aku tidak suka nanas.": [
-    1831564,
-    1849275
+    2027009,
+    2044720
   ],
   "Kita bisa bilang, Aku tidak suka pir.": [
-    1849275,
-    1865262
+    2044720,
+    2060707
   ],
   "Kita bisa bilang, Aku tidak suka pisang.": [
-    1865262,
-    1882346
+    2060707,
+    2077791
   ],
   "Kita bisa bilang, Aku tidak suka sapi.": [
-    1882346,
-    1899587
+    2077791,
+    2095032
   ],
   "Kita bisa bilang, Aku tidak suka semangka.": [
-    1899587,
-    1917298
+    2095032,
+    2112743
   ],
   "Kita bisa bilang, Aku tidak suka stroberi.": [
-    1917298,
-    1935166
+    2112743,
+    2130611
   ],
   "Kita bisa bilang, Aku tidak suka warna biru.": [
-    1935166,
-    1953660
+    2130611,
+    2149105
   ],
   "Kita bisa bilang, Aku tidak suka warna cokelat.": [
-    1953660,
-    1972938
+    2149105,
+    2168383
   ],
   "Kita bisa bilang, Aku tidak suka warna hijau.": [
-    1972938,
-    1992843
+    2168383,
+    2188288
   ],
   "Kita bisa bilang, Aku tidak suka warna hitam.": [
-    1992843,
-    2012121
+    2188288,
+    2207566
   ],
   "Kita bisa bilang, Aku tidak suka warna jingga.": [
-    2012121,
-    2030772
+    2207566,
+    2226217
   ],
   "Kita bisa bilang, Aku tidak suka warna kuning.": [
-    2030772,
-    2049580
+    2226217,
+    2245025
   ],
   "Kita bisa bilang, Aku tidak suka warna merah muda.": [
-    2049580,
-    2070112
+    2245025,
+    2265557
   ],
   "Kita bisa bilang, Aku tidak suka warna merah.": [
-    2070112,
-    2088606
+    2265557,
+    2284051
   ],
   "Kita bisa bilang, Aku tidak suka warna putih.": [
-    2088606,
-    2107571
+    2284051,
+    2303016
   ],
   "Kita bisa bilang, Aku tidak suka warna ungu.": [
-    2107571,
-    2126849
+    2303016,
+    2322294
   ],
   "Kulitnya hijau dan dagingnya merah.": [
-    2126849,
-    2142679
+    2322294,
+    2338124
   ],
   "Kulitnya kuning dan bentuknya melengkung.": [
-    2142679,
-    2159136
+    2338124,
+    2354581
+  ],
+  "Lihat tanganku!": [
+    2354581,
+    2363044
+  ],
+  "Lihat, aku melompat tinggi!": [
+    2363044,
+    2376053
   ],
   "Mau belajar hewan, buah, atau warna?": [
-    2159136,
-    2177630
+    2376053,
+    2394547
+  ],
+  "Mau ngobrol?": [
+    2394547,
+    2401913
+  ],
+  "Mau tanya lagi?": [
+    2401913,
+    2410690
+  ],
+  "Meong!": [
+    2410690,
+    2414765
   ],
   "Nah, Ini buah apa?": [
-    2177630,
-    2188131
+    2414765,
+    2425266
   ],
   "Nah, Ini hewan apa?": [
-    2188131,
-    2199416
+    2425266,
+    2436551
   ],
   "Nah, Ini warna apa?": [
-    2199416,
-    2210387
+    2436551,
+    2447522
   ],
   "Sama-sama!": [
-    2210387,
-    2217910
+    2447522,
+    2455045
   ],
   "Sampai jumpa lagi!": [
-    2217910,
-    2228098
+    2455045,
+    2465233
   ],
   "Sayapnya indah dan sering hinggap di bunga.": [
-    2228098,
-    2246592
+    2465233,
+    2483727
   ],
-  "Sebut satu saja.": [
-    2246592,
-    2256153
+  "Sekarang aku jadi robot.": [
+    2483727,
+    2495168
+  ],
+  "Sekarang suaraku ceria.": [
+    2495168,
+    2507707
   ],
   "Sekarang, Ini buah apa?": [
-    2256153,
-    2267908
+    2507707,
+    2519462
   ],
   "Sekarang, Ini hewan apa?": [
-    2267908,
-    2280447
+    2519462,
+    2532001
   ],
   "Sekarang, Ini warna apa?": [
-    2280447,
-    2292515
+    2532001,
+    2544069
+  ],
+  "Senang bertemu denganmu!": [
+    2544069,
+    2554727
   ],
   "Senang sekali bisa ngobrol denganmu.": [
-    2292515,
-    2308815
+    2554727,
+    2571027
   ],
   "Seperti arang.": [
-    2308815,
-    2316808
+    2571027,
+    2579020
   ],
   "Seperti batang pohon.": [
-    2316808,
-    2327309
+    2579020,
+    2589521
   ],
   "Seperti bunga sakura.": [
-    2327309,
-    2338280
+    2589521,
+    2600492
   ],
   "Seperti kulit jeruk.": [
-    2338280,
-    2347841
+    2600492,
+    2610053
   ],
   "Seperti kulit pisang matang.": [
-    2347841,
-    2360850
+    2610053,
+    2623062
   ],
   "Seperti langit yang cerah.": [
-    2360850,
-    2372448
+    2623062,
+    2634660
   ],
   "Seperti susu.": [
-    2372448,
-    2380911
+    2634660,
+    2643123
   ],
   "Seperti warna daun segar.": [
-    2380911,
-    2394390
+    2643123,
+    2656602
   ],
   "Seperti warna terong.": [
-    2394390,
-    2405204
+    2656602,
+    2667416
   ],
   "Seperti warna tomat matang.": [
-    2405204,
-    2419467
+    2667416,
+    2681679
+  ],
+  "Setelah bunyi, giliranmu bicara.": [
+    2681679,
+    2697822
+  ],
+  "Suaraku lincah sekali!": [
+    2697822,
+    2710204
   ],
   "Telinganya panjang dan suka melompat.": [
-    2419467,
-    2435454
+    2710204,
+    2726191
   ],
   "Terakhir!": [
-    2435454,
-    2441410
+    2726191,
+    2732147
   ],
   "Tidak apa-apa.": [
-    2441410,
-    2448776
+    2732147,
+    2739513
+  ],
+  "Tos!": [
+    2739513,
+    2743588
   ],
   "Waktunya istirahat.": [
-    2448776,
-    2458807
+    2743588,
+    2753619
+  ],
+  "Yuhu!": [
+    2753619,
+    2758007
   ],
   "Yuk, cerita ke orang tua atau gurumu.": [
-    2458807,
-    2477615
+    2758007,
+    2776815
   ],
   "Yuk, ceritakan gambar favoritmu ke teman atau keluargamu.": [
-    2477615,
-    2503789
+    2776815,
+    2802989
   ],
   "Yuk, coba ucapkan alpukat.": [
-    2503789,
-    2518208
+    2802989,
+    2817408
   ],
   "Yuk, coba ucapkan anggur.": [
-    2518208,
-    2530903
+    2817408,
+    2830103
   ],
   "Yuk, coba ucapkan anjing.": [
-    2530903,
-    2544539
+    2830103,
+    2843739
   ],
   "Yuk, coba ucapkan apel.": [
-    2544539,
-    2558331
+    2843739,
+    2857531
   ],
   "Yuk, coba ucapkan ayam.": [
-    2558331,
-    2572123
+    2857531,
+    2871323
   ],
   "Yuk, coba ucapkan bebek.": [
-    2572123,
-    2585602
+    2871323,
+    2884802
   ],
   "Yuk, coba ucapkan biru.": [
-    2585602,
-    2598611
+    2884802,
+    2897811
   ],
   "Yuk, coba ucapkan cokelat.": [
-    2598611,
-    2612403
+    2897811,
+    2911603
   ],
   "Yuk, coba ucapkan gajah.": [
-    2612403,
-    2625725
+    2911603,
+    2924925
   ],
   "Yuk, coba ucapkan hijau.": [
-    2625725,
-    2638577
+    2924925,
+    2937777
   ],
   "Yuk, coba ucapkan hitam.": [
-    2638577,
-    2652526
+    2937777,
+    2951726
   ],
   "Yuk, coba ucapkan ikan.": [
-    2652526,
-    2666162
+    2951726,
+    2965362
   ],
   "Yuk, coba ucapkan jeruk.": [
-    2666162,
-    2678230
+    2965362,
+    2977430
   ],
   "Yuk, coba ucapkan jingga.": [
-    2678230,
-    2691395
+    2977430,
+    2990595
   ],
   "Yuk, coba ucapkan kelinci.": [
-    2691395,
-    2706128
+    2990595,
+    3005328
   ],
   "Yuk, coba ucapkan kucing.": [
-    2706128,
-    2719920
+    3005328,
+    3019120
   ],
   "Yuk, coba ucapkan kuning.": [
-    2719920,
-    2733556
+    3019120,
+    3032756
   ],
   "Yuk, coba ucapkan kupu-kupu.": [
-    2733556,
-    2749229
+    3032756,
+    3048429
   ],
   "Yuk, coba ucapkan kura-kura.": [
-    2749229,
-    2763962
+    3048429,
+    3063162
   ],
   "Yuk, coba ucapkan mangga.": [
-    2763962,
-    2777598
+    3063162,
+    3076798
   ],
   "Yuk, coba ucapkan merah muda.": [
-    2777598,
-    2792331
+    3076798,
+    3091531
   ],
   "Yuk, coba ucapkan merah.": [
-    2792331,
-    2805183
+    3091531,
+    3104383
   ],
   "Yuk, coba ucapkan nanas.": [
-    2805183,
-    2819759
+    3104383,
+    3118959
   ],
   "Yuk, coba ucapkan pir.": [
-    2819759,
-    2832454
+    3118959,
+    3131654
   ],
   "Yuk, coba ucapkan pisang.": [
-    2832454,
-    2846090
+    3131654,
+    3145290
   ],
   "Yuk, coba ucapkan putih.": [
-    2846090,
-    2859882
+    3145290,
+    3159082
   ],
   "Yuk, coba ucapkan sapi.": [
-    2859882,
-    2874145
+    3159082,
+    3173345
   ],
   "Yuk, coba ucapkan semangka.": [
-    2874145,
-    2888094
+    3173345,
+    3187294
   ],
   "Yuk, coba ucapkan stroberi.": [
-    2888094,
-    2902357
+    3187294,
+    3201557
   ],
   "Yuk, coba ucapkan ungu.": [
-    2902357,
-    2916463
+    3201557,
+    3215663
+  ],
+  "Yuk, kita ngobrol!": [
+    3215663,
+    3225380
   ],
   "Yuk, ngobrol dan belajar bersama!": [
-    2916463,
-    2933077
+    3225380,
+    3241994
   ],
   "Yuk, ucapkan bersama.": [
-    2933077,
-    2944675
+    3241994,
+    3253592
   ],
   "alpukat?": [
-    2944675,
-    2950004
+    3253592,
+    3258921
   ],
   "anggur?": [
-    2950004,
-    2954863
+    3258921,
+    3263780
   ],
   "anjing?": [
-    2954863,
-    2959878
+    3263780,
+    3268795
   ],
   "apel?": [
-    2959878,
-    2964737
+    3268795,
+    3273654
   ],
   "ayam?": [
-    2964737,
-    2969596
+    3273654,
+    3278513
   ],
   "bebek?": [
-    2969596,
-    2974298
+    3278513,
+    3283215
   ],
   "biru?": [
-    2974298,
-    2978843
+    3283215,
+    3287760
   ],
   "cokelat?": [
-    2978843,
-    2983545
+    3287760,
+    3292462
   ],
   "gajah?": [
-    2983545,
-    2988874
+    3292462,
+    3297791
   ],
   "hijau?": [
-    2988874,
-    2994359
+    3297791,
+    3303276
   ],
   "hitam?": [
-    2994359,
-    2999531
+    3303276,
+    3308448
   ],
   "ikan?": [
-    2999531,
-    3004546
+    3308448,
+    3313463
   ],
   "jeruk?": [
-    3004546,
-    3008464
+    3313463,
+    3317381
   ],
   "jingga?": [
-    3008464,
-    3013793
+    3317381,
+    3322710
   ],
   "kelinci?": [
-    3013793,
-    3019749
+    3322710,
+    3328666
   ],
   "kucing?": [
-    3019749,
-    3025078
+    3328666,
+    3333995
   ],
   "kuning?": [
-    3025078,
-    3029623
+    3333995,
+    3338540
   ],
   "kupu-kupu?": [
-    3029623,
-    3036676
+    3338540,
+    3345593
   ],
   "kura-kura?": [
-    3036676,
-    3043259
+    3345593,
+    3352176
   ],
   "mangga?": [
-    3043259,
-    3048744
+    3352176,
+    3357661
   ],
   "merah muda?": [
-    3048744,
-    3055483
+    3357661,
+    3364400
   ],
   "merah?": [
-    3055483,
-    3060185
+    3364400,
+    3369102
   ],
   "nanas?": [
-    3060185,
-    3066141
+    3369102,
+    3375058
   ],
   "pir?": [
-    3066141,
-    3070216
+    3375058,
+    3379133
   ],
   "pisang?": [
-    3070216,
-    3075075
+    3379133,
+    3383992
   ],
   "putih?": [
-    3075075,
-    3079777
+    3383992,
+    3388694
   ],
   "sapi?": [
-    3079777,
-    3085733
+    3388694,
+    3394650
   ],
   "semangka?": [
-    3085733,
-    3092316
+    3394650,
+    3401233
   ],
   "stroberi?": [
-    3092316,
-    3099055
+    3401233,
+    3407972
   ],
   "ungu?": [
-    3099055,
-    3103130
+    3407972,
+    3412047
   ]
 }

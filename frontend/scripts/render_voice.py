@@ -28,14 +28,20 @@ def render(voice, text):
     return encoder.encode(pcm.tobytes()) + encoder.flush()
 
 
-def main(model):
+def main(model, reuse=False):
     phrases = json.loads(subprocess.check_output(['node', ROOT/'scripts/phrases.mjs']))
     voice = PiperVoice.load(model)
+    old_index = json.loads((ROOT/'src/indonesia.json').read_text(encoding='utf8')) if reuse else {}
+    old_audio = (ROOT/'src/indonesia.bin').read_bytes() if reuse else b''
     audio = bytearray()
     index = {}
     for i, phrase in enumerate(phrases):
         start = len(audio)
-        audio.extend(render(voice, phrase))
+        if phrase in old_index:
+            left, right = old_index[phrase]
+            audio.extend(old_audio[left:right])
+        else:
+            audio.extend(render(voice, phrase))
         index[phrase] = [start, len(audio)]
         if i % 25 == 0:
             print(i, '/', len(phrases), flush=True)
@@ -46,4 +52,4 @@ def main(model):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(sys.argv[1], '--reuse' in sys.argv[2:])

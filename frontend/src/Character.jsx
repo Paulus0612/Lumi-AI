@@ -73,9 +73,10 @@ function Face({name,wave,mood,mouth}){
       </>}
       {name==='Bimo'&&<ellipse cx="180" cy="235" rx="58" ry="40" fill="#ffdfae"/>}
       {[-1,1].map(side=><g key={side} transform={'translate(180 0) scale('+side+' 1)'}>
-        <path d="M43 165Q54 156 66 162" fill="none" stroke={bunny?'#bc847b':'#823c29'} strokeWidth="5"/>
+        <path className="brow" d="M43 165Q54 156 66 162" fill="none" stroke={bunny?'#bc847b':'#823c29'} strokeWidth="5"/>
         <ellipse cx="84" cy="226" rx="29" ry="16" fill={'url(#'+name+'blush)'}/>
         <path d="M77 223l-3 5m12-5-3 5m12-5-3 5" stroke="#ffe0cc" strokeWidth="2.6" opacity=".78"/>
+        <path className="smiling-eye" d="M37 202Q55 175 73 202" stroke="#472139" strokeWidth="8" fill="none"/>
         <g className="eye">
           <ellipse cx="55" cy="201" rx="17.8" ry="22" fill={'url(#'+name+'eye)'} stroke="#3d2337" strokeWidth="1.6"/>
           <circle cx={55-side*5} cy="192" r="6.4" fill="#fff"/>
@@ -97,9 +98,9 @@ function Face({name,wave,mood,mouth}){
   </g>
 }
 
-export default function Character({name,mood,wave,mouth}){
+export default function Character({name,mood,wave,mouth,reaction='',closeUp=false}){
   const cream=name==='Lumi'
-  return <svg className={'character '+name+' '+mood+(wave?' happy':'')} viewBox="0 0 360 403" aria-hidden="true">
+  return <svg className={'character '+name+' '+mood+' '+reaction+(wave?' happy':'')} viewBox={closeUp?(name==='Lumi'?'7 -9 346 331':'7 37 346 290'):'0 0 360 403'}  aria-hidden="true">
     <Paint name={name}/>
     <ellipse className="shadow" cx="180" cy="379" rx="122" ry="15" fill="#388949" opacity=".23"/>
     <g className="body" fill={'url(#'+name+'fur)'} stroke={fur[name][3]} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -108,7 +109,7 @@ export default function Character({name,mood,wave,mouth}){
         <path d="M320 300l-1-14" stroke="#ffedcc"/>
       </g>}
       <g transform="translate(360 0) scale(-1 1)"><Paw/></g>
-      <Paw raised={wave||mood==='speaking'} cream={cream}/>
+      <Paw raised={wave||(!closeUp&&mood==='speaking')} cream={cream}/>
       <ellipse cx="180" cy="311" rx="80" ry="70"/>
       <ellipse cx="180" cy="332" rx="52" ry="43" fill={cream?'#fff':'#ffebca'} stroke="none"/>
       {[1,-1].map(side=><g key={side} transform={'translate(180 0) scale('+side+' 1)'}>

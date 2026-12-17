@@ -81,6 +81,36 @@ test('memilih topik dan memandu percakapan dengan suara',()=>{
  assert.ok(!say(game,'alamatku di suatu tempat').line.includes('alamatku'))
 })
 
+import {styleFrom} from '../frontend/src/conversation.mjs'
+import {nicknameFrom} from '../frontend/src/nickname.mjs'
+test('nama hanya diambil saat perkenalan atau koreksi eksplisit',()=>{
+ for(const phrase of ['Davin','namaku davin','nama saya DAVIN','panggil aku Davin ya'])
+   assert.equal(nicknameFrom(phrase,true),'Davin')
+ assert.equal(nicknameFrom('panggil aku Dinda'),'Dinda')
+ assert.equal(nicknameFrom('Davin'),null)
+ for(const phrase of ['keluar','lewati','alamat rumah saya','12345','lumi','buah','ngobrol','ganti ke Miko','<nama>'])
+   assert.equal(nicknameFrom(phrase,true),null)
+})
+test('percakapan, emosi, gerak dan gaya suara',()=>{
+ const model=JSON.parse(readFileSync(new URL('../model-ai/artifacts/intent.json',import.meta.url)))
+ const say=(game,phrase)=>answerTurn(game,phrase,{model,name:'Lumi',log:{},chat:true})
+ const talk=say(welcome('Lumi'),'aku mau ngobrol aja')
+ assert.equal(talk.stage,'talk')
+ assert.equal(say(talk,'lambaikan tangan dong').reaction,'wave')
+ assert.equal(say(talk,'ayo kita melompat').reaction,'cheer')
+ assert.equal(say(talk,'aku sedih').reaction,'care')
+ const animal=say(talk,'apa itu gajah')
+ assert.equal(animal.picture,'🐘')
+ assert.match(animal.line,/Kamu suka gajah/)
+ assert.match(say(animal,'tidak suka').line,/tidak suka gajah/)
+ assert.equal(say(animal,'tunjukkan apel').picture,'🍎')
+ assert.equal(say(talk,'belajar buah').topic,'Buah')
+ assert.equal(say(talk,'akhiri panggilan'),null)
+ assert.equal(styleFrom('ganti suara jadi robot'),'Robot')
+ assert.equal(styleFrom('Lumi bicara pelan'),'Lembut')
+ assert.equal(styleFrom('jangan ganti ke robot'),null)
+})
+
 test('setiap kalimat latihan memiliki klip bahasa Indonesia',()=>{
  const path=relative=>new URL('../frontend/'+relative,import.meta.url)
  const phrases=JSON.parse(execFileSync(process.execPath,[fileURLToPath(path('scripts/phrases.mjs'))]))

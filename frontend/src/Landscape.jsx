@@ -76,6 +76,5 @@ export default function Landscape(){
     <Cloud className="left-arc"/><Cloud className="high"/><Cloud className="far"/>
     <Cloud className="east"/><Balloon/>
     <Meadow/>
-    {['one','two','three','four','five','six'].map(cls=><i key={cls} className={'spark '+cls}/>)}
   </div>
 }

@@ -1,9 +1,12 @@
 import {useEffect,useEffectEvent,useRef,useState} from 'react'
-import {topics} from './brain.mjs'
+import {clean,command,topics} from './brain.mjs'
+import {introduction,nicknameFrom} from './nickname.mjs'
 import {question} from './dialogue.mjs'
-import {friends,friendFrom,previewLine,welcome,advance,answerTurn,finish} from './lesson.mjs'
+import {friends,friendFrom,previewLine,welcome,prompt,advance,answerTurn,finish} from './lesson.mjs'
+import {styleFrom,voicePrompts} from './conversation.mjs'
 import {styles,supportsMic} from './voiceConfig.js'
 import useVoice from './useVoice.js'
+import {unlockAudio} from './recordings.js'
 import Character from './Character.jsx'
 import Landscape from './Landscape.jsx'
 import Settings from './Settings.jsx'
@@ -23,7 +26,7 @@ function Home({name,choose,begin,voice}){
   return <section id="home">
     <div className="welcome">
       <h1>Halo, aku <span>{name}!</span></h1>
-      <p>Yuk, pilih teman belajarmu!</p>
+      <p>Mau telepon siapa hari ini?</p>
     </div>
     <div className="friends" role="group" aria-label="Pilih teman belajar">
       {Object.keys(friends).map(friend=>{
@@ -36,7 +39,7 @@ function Home({name,choose,begin,voice}){
     </div>
     <div className="start-area">
       <button className="primary" id="start" onClick={begin}><Icon name="video" size={30}/> Mulai Belajar</button>
-      <p role="status">{voice.notice||(supportsMic?<><Icon name="mic" size={19}/> Cukup jawab dengan suara</>:'Ketuk gambar untuk menjawab')}</p>
+      <p role="status">{voice.notice||(supportsMic?<><Icon name="mic" size={19}/> Setelah tersambung, cukup bicara</>:'Ketuk gambar untuk menjawab')}</p>
     </div>
   </section>
 }
@@ -66,19 +69,19 @@ function SelfView(){
     <video className="self" ref={video} autoPlay muted playsInline aria-label="Kamera saya"/>
 }
 
-function Choices({game,answer,manual}){
-  if(game.stage==='topic')return <div id="topics">
-    {['Hewan','Buah','Warna'].map(topic=><button key={topic} onClick={()=>answer(topic)}>
-      <span>{topic==='Warna'?'🎨':topics[topic][0][0]}</span>{topic}</button>)}
-  </div>
-  if(!manual)return null
-  const current=game.deck[game.index]
+function Choices({game,answer}){
+  const current=game.deck?.[game.index]
   return <>
-    <div id="options">
+    {game.followUp?<div id="options">
+      {game.followUp.options.map(label=><button key={label} onClick={()=>answer(label)}>{label}</button>)}
+    </div>:!current?<div id="topics">
+      {Object.entries({Hewan:'🐱',Buah:'🍎',Warna:'🎨',Ngobrol:'💬'}).map(([topic,icon])=>
+        <button key={topic} onClick={()=>answer(topic)}><span>{icon}</span>{topic}</button>)}
+    </div>:<div id="options">
       {game.stage==='chat'?question(game.topic,current.card[1]).options.map(label=>
         <button key={label} onClick={()=>answer(label)}>{label}</button>):
         current.choices.map(([icon,label])=><button key={label} onClick={()=>answer(label)}>{icon} {label}</button>)}
-    </div>
+    </div>}
     <form id="typing" onSubmit={e=>{e.preventDefault();answer(e.target.elements.answer.value)}}>
       <input name="answer" maxLength={100} required placeholder="Ketik jawaban…" aria-label="Jawaban" autoComplete="off"/>
       <button>Kirim</button>
@@ -86,49 +89,49 @@ function Choices({game,answer,manual}){
   </>
 }
 
-function Call({game,name,voice,mic,issue,answer,next,home,toggleMic,showCamera,interrupted,resume}){
+function Call({game,name,nickname,voice,mic,issue,answer,next,home,toggleMic,showCamera,interrupted,resume}){
   const [options,setOptions]=useState(false)
   const done=game.stage==='done'
   const answered=game.stage==='answered'
   const listening=voice.state==='listening'
   const speaking=voice.state==='speaking'
   const current=game.deck?.[game.index]
-  const pick=game.stage==='topic'
-  const manual=options||!mic
-  let status=mic?'Tunggu sebentar…':'Pilih jawabanmu'
-  if(speaking)status=name+' sedang bicara'
-  if(listening)status='Giliranmu bicara!'
-  if(answered&&!speaking)status='Hebat!'
-  return <section id="game" aria-label={'Panggilan dengan '+name}>
+  const picture=game.picture||current?.card[0]
+  const manual=!mic||options
+  const status=interrupted?'Panggilan dijeda':speaking?name+' sedang bicara':
+    listening?voice.hearing?'Aku dengar kamu!':'Giliranmu bicara!':
+    answered?'Hebat!':mic?'Sebentar, ya…':'Mikrofon mati'
+  const reaction=done?(game.timeout?'wave':'cheer'):game.reaction
+  return <section id="game" className={manual?'manual':''} aria-label={'Panggilan dengan '+name}>
     <div className="call-scene">
-      <Character name={name} mood={voice.state} wave={pick||done||answered||game.stage==='chat'} mouth={voice.mouth}/>
-      {current&&<div key={current.card[1]} id="picture">{current.card[0]}</div>}
+      <Character key={name+game.line} name={name} mood={voice.state} reaction={reaction}
+        wave={reaction==='wave'||reaction==='cheer'} mouth={voice.mouth} closeUp/>
+      {picture&&<div key={picture} id="picture">{picture}</div>}
       {showCamera&&<SelfView/>}
+      {!done&&<div className={'signal '+voice.state+(voice.hearing?' hearing':'')} role="status">
+        <span className="meter" aria-hidden="true"><i/><i/><i/><i/><i/></span>{status}
+      </div>}
     </div>
     <div className="speech">
-      <h2 aria-live="polite" id="prompt">{game.line}</h2>
-      {!done&&<div className={'signal '+voice.state} role="status">
-        <span className="meter" aria-hidden="true"><i/><i/><i/><i/><i/></span>
-        {interrupted?'Panggilan dijeda':status}
-      </div>}
+      <h2 aria-live="polite" id="prompt">{voice.caption||<>{game.address&&<span className="address">{game.address} </span>}{game.line}</>}</h2>
+      {nickname&&!game.address&&<span className="nickname">Bersama {nickname}</span>}
     </div>
     {(issue||voice.notice)&&<p className="notice" role="alert">{issue||voice.notice}</p>}
     {done?<button id="next" className="primary" onClick={home}>Kembali ke beranda</button>:<>
       {interrupted?<button className="primary" id="resume" onClick={resume}>Lanjut belajar</button>:
         answered?(!mic&&<button id="next" className="primary" onClick={next}>
-          {game.index===4?'Selesai':'Lanjut'} <Icon name="arrow"/></button>):
-        <Choices key={game.line} {...{game,answer,manual}}/>}
-      <div className="actions">
+          {game.index===4?'Selesai':'Lanjut'}</button>):
+        manual&&<Choices key={game.line} {...{game,answer}}/>}
+      <div className="actions" role="group" aria-label="Kontrol panggilan">
         {!interrupted&&<>
           {supportsMic&&<button id="mic" aria-pressed={mic} onClick={toggleMic}>
             <Icon name={mic?'mic':'muted'}/>{mic?'Bisukan':'Bicara'}</button>}
-          <button id="again" onClick={()=>answer('ulangi')}><Icon name="again"/>Ulangi</button>
-          {current&&!answered&&<>
-            <button id="hint" onClick={()=>answer('bantu aku')}><Icon name="hint"/>Bantuan</button>
-            {mic&&<button aria-pressed={options} onClick={()=>setOptions(!options)}><Icon name="hand"/>Pilihan</button>}
-          </>}
+          {!answered&&mic&&<button id="optionsToggle" aria-expanded={options} onClick={()=>setOptions(!options)}>
+            <Icon name="hand"/>{options?'Tutup':'Pilihan'}</button>}
+          {manual&&<button id="again" onClick={()=>answer('ulangi')}><Icon name="again"/>Ulangi</button>}
+          {manual&&current&&!answered&&<button id="hint" onClick={()=>answer('bantu aku')}><Icon name="hint"/>Bantuan</button>}
         </>}
-        <button id="back" onClick={home}><Icon name="hangup" size={27}/>Keluar</button>
+        <button id="back" onClick={home}><Icon name="hangup" size={29}/>Keluar</button>
       </div>
     </>}
   </section>
@@ -137,6 +140,7 @@ function Call({game,name,voice,mic,issue,answer,next,home,toggleMic,showCamera,i
 const defaults={duration:5,sound:true,allow:false,camera:false,mode:'Di rumah',chat:true}
 export default function App(){
   const [name,setName]=useState('Lumi')
+  const [nickname,setNickname]=useState('')
   const [settings,setSettings]=useState(defaults)
   const [log,setLog]=useState(loadProgress)
   const [preferences,setPreferences]=useState(()=>restore(voiceKey))
@@ -219,21 +223,24 @@ export default function App(){
     }
   }
   function begin(approved){
+    if(sound)unlockAudio()
     open('')
     update({allow:approved})
     if(!game){
       setLeft(duration*60)
       setDeadline(Date.now()+duration*60000)
-      setGame(welcome(name))
+      setGame(approved?introduction(name):welcome(name,false))
     }
   }
   function toggleMic(){
+    voice.stop()
     if(!allow)return open('consent')
     setIssue('')
     setMic(!mic)
   }
   function end(result){
     voice.stop()
+    setNickname('')
     resetMedia()
     setDeadline(0)
     setGame(result)
@@ -242,25 +249,42 @@ export default function App(){
   function next(){
     const result=advance(game,team)
     if(result.stage==='done')return end(result)
-    setGame(result)
+    setGame({...result,address:nickname&&result.index===3?nickname+',':null})
   }
   function answer(value){
     if(!game||done||paused)return
     if(game.stage==='answered')return setGame({...game})
-    if(game.stage==='topic'){
-      const friend=friendFrom(value)
-      if(friend){
-        setName(friend)
-        return setGame(welcome(friend))
-      }
+    if(command(value)==='stop')return end(null)
+    if(command(value)==='repeat')return setGame({...game})
+    const called=nicknameFrom(value,game.askingName)
+    if(called){
+      setNickname(called)
+      return setGame({...game,askingName:false,reaction:'wave',address:'Hai, '+called+'!',
+        line:game.askingName?'Senang bertemu denganmu! Mau ngobrol? '+prompt(game):prompt(game)})
+    }
+    if(game.askingName&&/^(lewat|lewati|skip|tidak|nggak|tidak mau|tanpa nama)$/.test(clean(value)))
+      return setGame(welcome(name,false))
+    const friend=friendFrom(value)
+    if(friend){
+      setName(friend)
+      return setGame(game.stage==='topic'?welcome(friend,mic):
+        {...game,address:nickname?'Hai, '+nickname+'!':null,reaction:'wave',line:'Halo, aku '+friend+'! '+prompt(game)})
+    }
+    const style=styleFrom(value)
+    if(style){
+      save(voiceKey,{...preferences,[name]:{...config,style}})
+      return setGame({...game,askingName:false,address:null,reaction:'smile',line:voicePrompts[style]+' '+prompt(game)})
     }
     const result=answerTurn(game,value,{name,log,chat,team,model:model.current})
     if(!result||result.stage==='done')return end(result)
-    if(game.stage==='guess'&&['chat','answered'].includes(result.stage)){
+    const praise=game.stage==='guess'&&['chat','answered'].includes(result.stage)
+    if(praise){
       const {topic,deck,index}=game
       save(progressKey,{...log,[topic]:[...new Set([...(log[topic]||[]),deck[index].card[1]])]})
     }
-    setGame(result)
+    const enteringTopic=result.index===0&&!game.deck
+    const address=nickname&&(praise?'Hebat, '+nickname+'!':result.stage==='talk'||enteringTopic?nickname+',':'')
+    setGame({...result,askingName:false,address})
   }
 
   return <div className={'app '+(game?'calling':'landing')}>
@@ -281,7 +305,7 @@ export default function App(){
     <main>
       {error&&<p role="alert">{error}</p>}
       {!game?<Home {...{name,choose,voice}} begin={()=>allow?begin(true):open('consent')}/>:
-        <Call {...{game,name,voice,mic,issue,answer,next,toggleMic,interrupted}} home={()=>end(null)}
+        <Call {...{game,name,nickname,voice,mic,issue,answer,next,toggleMic,interrupted}} home={()=>end(null)}
           showCamera={camera&&!done&&!paused} resume={()=>setInterrupted(false)}/>}
     </main>
     {modal&&<Settings kind={modal} close={()=>open('')} {...{name,begin,settings,update,config,voice,log}}

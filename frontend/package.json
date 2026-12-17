@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build && node offline.mjs",
     "preview": "vite preview",
-    "test": "node --test ../tests/brain.test.mjs"
+    "test": "node --test ../tests/brain.test.mjs ../tests/hosting.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fredoka": "^5.3.1",

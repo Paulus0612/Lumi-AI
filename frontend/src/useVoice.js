@@ -1,7 +1,8 @@
 import {useEffect,useEffectEvent,useRef,useState} from 'react'
 import {indonesianVoices,styles} from './voiceConfig.js'
-import {playRecording} from './recordings.js'
+import {playRecording,turnCue} from './recordings.js'
 import {retryLine} from './lesson.mjs'
+let greetingId=0
 
 const errors={
   'not-allowed':'Izin mikrofon ditolak. Pendamping bisa mengubah izin di peramban.',
@@ -14,6 +15,8 @@ const errors={
 // Only one utterance, recognition attempt or timer owns a turn at a time.
 export default function useVoice({game,paused,mic,sound,style,voiceURI,onAnswer,onNext,onFailure}){
   const [state,setState]=useState('idle')
+  const [hearing,setHearing]=useState(false)
+  const [caption,setCaption]=useState('')
   const [notice,setNotice]=useState('')
   const [voices,setVoices]=useState(indonesianVoices)
   const active=useRef(null)
@@ -32,6 +35,8 @@ export default function useVoice({game,paused,mic,sound,style,voiceURI,onAnswer,
     if(old?.message)speech.cancel()
     setState('idle')
     setNotice('')
+    setHearing(false)
+    setCaption('')
   }
   useEffect(()=>{
     const update=()=>setVoices(indonesianVoices())
@@ -47,16 +52,19 @@ export default function useVoice({game,paused,mic,sound,style,voiceURI,onAnswer,
     active.current=job
     job.timer=setTimeout(()=>{
       if(active.current!==job)return
+      job.cancelAudio?.()
       active.current=null
       fn()
     },delay)
   }
 
-  function speak(line,after,config={style,voiceURI}){
+  function speak(line,after,config={style,voiceURI},address=''){
     stop()
     const job={}
     active.current=job
-    const {pitch,rate,speed}=styles[config.style]
+    const effect=styles[config.style]||styles.Ceria
+    const {pitch,rate}=effect
+    if(line===retryLine)setCaption(line)
     function ended(error=false){
       if(active.current!==job)return
       clearTimeout(job.timer)
@@ -67,7 +75,10 @@ export default function useVoice({game,paused,mic,sound,style,voiceURI,onAnswer,
         if(job.message)speech.cancel()
         setNotice('Suara belum terdengar. Cek volume dan suara bahasa Indonesia di perangkat.')
       }
-      if(after)later(after,error?Math.min(4500,line.length*55):360)
+      if(after){
+        later(after,error?Math.min(4500,line.length*55):360)
+        if(!error&&game?.stage!=='answered')active.current.cancelAudio=turnCue()
+      }
     }
     function started(){
       if(active.current!==job)return
@@ -79,14 +90,14 @@ export default function useVoice({game,paused,mic,sound,style,voiceURI,onAnswer,
       if(active.current!==job)return
       clearTimeout(job.timer)
       job.timer=setTimeout(()=>ended(true),10000)
-      job.cancelAudio=playRecording(line,speed,started,()=>ended(),()=>{
+      job.cancelAudio=playRecording(line,effect,started,()=>ended(),()=>{
         if(job.message)ended(true)
         else device()
       },mouth)
     }
     function device(){
       if(!speech||!window.SpeechSynthesisUtterance)return ended(true)
-      const msg=new SpeechSynthesisUtterance(line)
+      const msg=new SpeechSynthesisUtterance(address?address+' '+line:line)
       job.message=msg
       const selected=indonesianVoices().find(v=>v.voiceURI===config.voiceURI)
       Object.assign(msg,{lang:'id-ID',pitch,rate})
@@ -98,7 +109,36 @@ export default function useVoice({game,paused,mic,sound,style,voiceURI,onAnswer,
       job.timer=setTimeout(()=>ended(true),4500)
       try{speech.speak(msg)}catch{msg.onerror()}
     }
-    if(config.voiceURI&&indonesianVoices().some(v=>v.voiceURI===config.voiceURI))device()
+    // Names are dynamic. Speak only the short address before the local clips.
+    function nameFirst(){
+      const id=++greetingId
+      let complete=false
+      const resume=()=>{
+        if(complete||active.current!==job)return
+        complete=true
+        clearTimeout(job.timer)
+        job.cancelAudio?.()
+        recording()
+      }
+      job.timer=setTimeout(resume,4500)
+      try{
+        setState('speaking')
+        if(window.LumiAndroid){
+          window.onLumiName=token=>{if(token===id)resume()}
+          job.cancelAudio=()=>{delete window.onLumiName;window.LumiAndroid.quiet()}
+          window.LumiAndroid.say(id,address,pitch,rate)
+        }else{
+          const msg=new SpeechSynthesisUtterance(address)
+          const local=indonesianVoices().find(v=>v.localService)
+          if(local)msg.voice=local
+          Object.assign(msg,{lang:'id-ID',pitch,rate,onend:resume,onerror:resume})
+          job.cancelAudio=()=>{msg.onend=null;msg.onerror=null;speech.cancel()}
+          speech.speak(msg)
+        }
+      }catch{resume()}
+    }
+    if(config.style!=='Robot'&&config.voiceURI&&indonesianVoices().some(v=>v.voiceURI===config.voiceURI))device()
+    else if(address&&(window.LumiAndroid||speech&&window.SpeechSynthesisUtterance))nameFirst()
     else recording()
   }
 
@@ -112,6 +152,7 @@ export default function useVoice({game,paused,mic,sound,style,voiceURI,onAnswer,
       clearTimeout(job.timer)
       job.recognition?.abort()
       setState('idle')
+      setHearing(false)
       if(value)return answer(value)
       if(reason==='no-speech' && attempt===0){
         const retry=()=>listen(1)
@@ -125,9 +166,15 @@ export default function useVoice({game,paused,mic,sound,style,voiceURI,onAnswer,
       const rec=new Recognition()
       job.recognition=rec
       rec.lang='id-ID'
-      rec.interimResults=false
+      rec.interimResults=true
       rec.continuous=false
-      rec.onresult=e=>end('no-speech',e.results[0][0].transcript.trim())
+      rec.onspeechstart=()=>{if(active.current===job)setHearing(true)}
+      rec.onresult=e=>{
+        if(active.current!==job)return
+        const row=e.results[e.resultIndex||0]
+        if(row?.isFinal===false){setHearing(true);return}
+        end('no-speech',row?.[0]?.transcript?.trim())
+      }
       rec.onerror=e=>end(e.error)
       rec.onend=()=>end('no-speech')
       job.timer=setTimeout(()=>end('no-speech'),15000)
@@ -142,10 +189,10 @@ export default function useVoice({game,paused,mic,sound,style,voiceURI,onAnswer,
     const auto=mic&&game.stage!=='done'
     const advance=game.stage==='answered'
     const after=auto?()=>advance?next():listen():null
-    if(sound)speak(game.line,after)
+    if(sound)speak(game.line,after,undefined,game.address)
     else if(auto)later(after,advance?2800:150)
     return stop
   },[game,paused,mic,sound,style,voiceURI])
 
-  return {state,notice,voices,preview:speak,stop,mouth}
+  return {state,hearing,caption:state==='speaking'?caption:'',notice,voices,preview:speak,stop,mouth}
 }
