@@ -23,6 +23,10 @@ Gunakan data simulasi dan suara orang dewasa. Catat perangkat, versi OS, peramba
 | Pindah aplikasi saat sesi aktif lalu kembali | Suara, mikrofon dan kamera berhenti sampai Lanjut belajar ditekan |
 | Pilih tiga menit untuk sesi baru dan tunggu | Sesi berakhir dengan ajakan istirahat |
 | Hapus progres lalu buka ulang aplikasi | Jumlah kata kembali nol |
+| Buat kode di web dan pasangkan di APK melalui Pendamping | Model terbaca dari server, waktu sinkronisasi tampil, jumlah perangkat di web bertambah |
+| Gunakan kembali kode di EXE, lalu buat kode baru | Percobaan pertama ditolak. Kode baru menghubungkan EXE, kedua perangkat dan web menggabungkan kata |
+| Muat ulang aplikasi yang telah terhubung, lalu belajar tanpa internet dan sambungkan lagi | Izin perangkat tetap berlaku. Kata baru muncul di perangkat lain setelah sinkronisasi |
+| Cabut semua akses di web dan coba sinkronkan dari APK dan EXE | Kedua aplikasi meminta pemasangan ulang, progres lokal tetap ada |
 | Masukkan teks tidak terkait | Teks mentah tidak dibacakan |
 | Buka build produksi sampai cache siap, matikan koneksi lalu muat ulang | Karakter, gambar dan suara bawaan masih berfungsi. Gunakan pilihan sentuh |
 | Aktifkan preferensi gerakan terbatas | Animasi berhenti dan indikator teks tetap menandai giliran |

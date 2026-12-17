@@ -1,15 +1,52 @@
-"""Verify static package parity, Windows loopback, PIN and Android bridge events."""
+"""Verify package parity, PIN, pairing, offline fallback and Android bridge events."""
+import hashlib
+import json
 import subprocess
 import time
 from pathlib import Path
 from urllib.request import urlopen
 from zipfile import ZipFile
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 root = Path(__file__).resolve().parents[1]
 out = root / 'releases'
 origin = 'http://127.0.0.1:28765/'
+gateway = 'https://lumi-device-paulus0612.vinc-9215.chatgpt.site/api/'
+model = json.loads((root/'model-ai/artifacts/intent.json').read_text(encoding='utf8'))
+version = json.loads((root/'frontend/package.json').read_text(encoding='utf8'))['version']
+for checksum in (out/'SHA256SUMS.txt').read_text().splitlines():
+    digest, filename = checksum.split()
+    for folder in (out, out/('v'+version)):
+        assert hashlib.sha256((folder/filename).read_bytes()).hexdigest()==digest
+
+state = {'revoked': False, 'online': True, 'linked': False}
+token = 'c'*64
+
+
+def device_api(route):
+    request = route.request
+    if not state['online']:
+        return route.abort('internetdisconnected')
+    path = request.url[len(gateway):]
+    headers = {'Access-Control-Allow-Origin': origin.rstrip('/'),
+               'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+               'Access-Control-Allow-Headers': 'Content-Type'}
+    if request.method=='OPTIONS':
+        return route.fulfill(status=204, headers=headers)
+    if path=='model':
+        return route.fulfill(json=model, headers=headers)
+    assert request.method=='POST'
+    data = request.post_data_json
+    if path=='device/pair' and data=={'code':'ABCD2345WXYZ'} and not state['linked']:
+        state['linked'] = True
+        return route.fulfill(json={'token':token}, headers=headers)
+    if path=='device/sync' and not state['revoked']:
+        assert state['linked'] and data['token']==token and set(data)=={'token','words'}
+        return route.fulfill(json={'words':data['words']|1}, headers=headers)
+    return route.fulfill(status=401, json={}, headers=headers)
+
+
 server = subprocess.Popen([out/'Lumi-AI-Windows.exe', '--verify'])
 try:
     for _ in range(25):
@@ -32,6 +69,7 @@ try:
     with sync_playwright() as p:
         browser=p.chromium.launch()
         page=browser.new_page(viewport={'width':390,'height':840})
+        page.route(gateway+'**',device_api)
         page.set_default_timeout(12000)
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
@@ -52,7 +90,14 @@ try:
         page.click('form.pin button')
         page.wait_for_selector('#stats')
         assert not page.evaluate("JSON.stringify(localStorage).includes('652389')")
+        expect(page.locator('.service-info')).to_contain_text('dari server')
+        page.fill('#pair-code','abcd-2345-wxyz')
+        page.click('#cloud-pair')
+        expect(page.locator('#cloud-status')).to_contain_text('Tersinkron')
+        expect(page.locator('#stats')).to_contain_text('Buah 1/10')
+        assert not page.evaluate('value=>JSON.stringify(localStorage).includes(value)',token)
         page.click('#close')
+        page.reload()
         page.click('#parent')
         assert not page.is_visible('#stats')
         page.fill('[name=pin]','652380')
@@ -62,6 +107,14 @@ try:
         page.fill('[name=pin]','652389')
         page.click('form.pin button')
         page.wait_for_selector('#stats')
+        expect(page.locator('#cloud-status')).to_contain_text('Tersinkron')
+        state['revoked']=True
+        page.click('#cloud-check')
+        expect(page.locator('#cloud-status')).to_contain_text('Koneksi perangkat berakhir')
+        expect(page.locator('#pair-code')).to_be_visible()
+        state['online']=False
+        page.click('#cloud-check')
+        expect(page.locator('.service-info')).to_contain_text('Mode luring')
         page.click('#close')
         page.click('#start')
         page.click('#approve')
@@ -75,7 +128,7 @@ try:
         assert not page.evaluate("JSON.stringify(localStorage).includes('Davin')")
         assert not errors,errors
         browser.close()
-    print('OK: EXE server, APK assets, PIN, native voice bridge simulation, session-only nickname')
+    print('OK: release hashes, EXE server, APK assets, PIN, pairing, reload, revocation, offline model, voice and nickname')
 finally:
     if server.poll() is None:
         server.terminate()

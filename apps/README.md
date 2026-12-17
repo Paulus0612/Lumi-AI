@@ -1,6 +1,15 @@
 # Aplikasi Lumi AI
 
-Kedua paket uji memakai React, model perintah dan 315 klip Indonesia yang disertakan. Progres, pilihan suara dan PIN pendamping disimpan di masing-masing perangkat. Cadangan akun D1 tersedia di web privat. Aplikasi lokal tidak memerlukan akun ChatGPT.
+Kedua paket uji 2.2.0 memakai React dan 315 klip Indonesia yang disertakan. Saat dibuka dengan internet, aplikasi mengambil model perintah lewat backend. Klasifikasi berjalan di perangkat dan tetap dapat memakai model bawaan saat luring. Pilihan suara dan PIN pendamping tetap di perangkat. Anak tidak perlu masuk ke akun.
+
+## Menyambungkan aplikasi
+
+1. Masuk ke [web privat Lumi AI](https://lumi-belajar-paulus0612.vinc-9215.chatgpt.site/#perangkat) memakai akun pendamping yang berhak mengakses situs. Di **Pendamping → Hubungkan perangkat**, tekan **Buat kode**.
+2. Di APK atau EXE buka **Pendamping**, buat atau masukkan PIN lokal enam angka, masukkan kode dari web, lalu pilih **Hubungkan dan gabungkan progres**. Jangan bagikan kode. Kode berlaku sekali selama lima menit. Membuat kode baru membatalkan kode lama yang belum dipakai.
+3. Periksa tulisan **Tersinkron** dan waktu terakhir. Ulangi dari langkah pertama untuk perangkat lain. **Sinkronkan sekarang** bisa dipakai untuk segera memeriksa model dan progres. Jika jaringan putus, lanjutkan latihan dan buka kembali aplikasi saat daring.
+4. Izin berlaku 90 hari. Pilih **Lepas perangkat** di aplikasi untuk memutus koneksinya, atau **Cabut semua akses** di web. **Hapus cadangan** di web menghapus progres di D1 sekaligus mencabut semua izin. Progres lokal tetap ada hingga dihapus di perangkat.
+
+Semua perangkat satu akun menggabungkan kata yang berhasil dicocokkan. Gunakan satu akun untuk satu kumpulan progres. Tanpa pemasangan, progres tetap lokal. Lihat [arsitektur dan data yang disimpan](../docs/HOSTING.md).
 
 ## Menjalankan
 
@@ -25,5 +34,7 @@ python -m tests.packages
 ```
 
 Untuk satu platform gunakan `python apps/build.py windows` atau `python apps/build.py android`. Pengujian kedua paket memerlukan dependensi pengujian dan Chromium Playwright sesuai README utama. Hasil build diletakkan di `releases/` dan diabaikan Git. Kunci uji Android dibuat satu kali di `.hosting/lumi-test.keystore` agar build selanjutnya dapat dipasang sebagai pembaruan. Gunakan kunci rilis terpisah untuk distribusi resmi.
+
+Build dua platform menyalin paket dan `SHA256SUMS.txt` ke `releases/v2.2.0/`. Untuk memeriksa unduhan, jalankan `Get-FileHash -Algorithm SHA256 releases/Lumi-AI-*` dan bandingkan dengan [daftar SHA-256](https://lumi-belajar-paulus0612.vinc-9215.chatgpt.site/unduh/SHA256SUMS.txt). Jalankan build lengkap sebelum menerbitkan kedua paket.
 
 Tes otomatis membandingkan aset APK dan EXE, mencoba PIN pada server lokal EXE dan menyimulasikan jembatan pengenal suara Android. Periksa izin mikrofon, kamera, layanan pengucapan nama dan pergantian giliran secara langsung sebelum uji dengan anak.
